@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>파이업 시작 가이드 · 유진</title>
+  <title>유진의 파이업 · 추천템 링크</title>
   <style>
     :root {
       --bg: #F6FBF8;
@@ -13,661 +13,335 @@
       --ink-muted: #56665C;
       --line: #DDE9E2;
       --primary: #146C43;
-      --primary-hover: #0F5836;
       --primary-ink: #FFFFFF;
       --primary-soft: #E5F3EC;
-      --warn-bg: #EDF6F1;
-      --warn-ink: #146C43;
       --radius: 16px;
     }
 
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      padding: 0 0 calc(92px + env(safe-area-inset-bottom));
+      padding: 0 0 calc(40px + env(safe-area-inset-bottom));
       background: var(--bg);
       color: var(--ink);
       font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
       font-size: 15px;
-      line-height: 1.6;
+      line-height: 1.5;
       -webkit-font-smoothing: antialiased;
     }
 
     .wrap {
-      max-width: 640px;
+      max-width: 520px;
       margin: 0 auto;
-      padding: 0 18px;
+      padding: 28px 18px 0;
     }
 
-    /* Hero */
-    .hero {
-      padding: 36px 0 28px;
+    /* Profile Header */
+    .profile {
+      text-align: center;
+      margin-bottom: 24px;
     }
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--primary-soft);
-      color: var(--primary);
-      font-size: 12px;
-      font-weight: 700;
-      padding: 5px 12px;
-      border-radius: 999px;
-      margin-bottom: 14px;
-    }
-    h1 {
-      font-size: clamp(25px, 6vw, 32px);
-      line-height: 1.28;
-      letter-spacing: -0.025em;
-      margin: 0 0 12px;
-      font-weight: 800;
-    }
-    .hero h1 em {
-      font-style: normal;
-      color: var(--primary);
-    }
-    .hero-sub {
-      color: var(--ink-muted);
-      font-size: 14.5px;
-      margin: 0 0 18px;
-    }
-    .check-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px 14px;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--ink);
-      margin-bottom: 22px;
-    }
-    .check-row span::before {
-      content: "✓";
-      color: var(--primary);
-      font-weight: 800;
-      margin-right: 5px;
-    }
-
-    .cta-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-    }
-    @media (min-width: 500px) {
-      .cta-stack { flex-direction: row; }
-    }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 14px 18px;
-      border-radius: 12px;
-      font-size: 15px;
-      font-weight: 700;
-      text-decoration: none;
-      border: none;
-      cursor: pointer;
-      transition: transform 0.12s ease, background 0.12s ease;
-    }
-    .btn:active { transform: scale(0.985); }
-    .btn-primary {
+    .avatar {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 12px;
+      border-radius: 50%;
       background: var(--primary);
       color: var(--primary-ink);
-      flex: 1.3;
-    }
-    .btn-ghost {
-      background: var(--surface);
-      color: var(--ink);
-      border: 1px solid var(--line);
-      flex: 1;
-    }
-
-    /* Section */
-    section {
-      padding: 28px 0;
-      border-top: 1px solid var(--line);
-    }
-    .kicker {
-      font-family: "JetBrains Mono", monospace;
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--primary);
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      margin-bottom: 6px;
-    }
-    h2 {
-      font-size: 20px;
-      line-height: 1.35;
-      letter-spacing: -0.02em;
-      margin: 0 0 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
       font-weight: 800;
+      letter-spacing: -0.02em;
     }
-    .sub {
-      color: var(--ink-muted);
-      font-size: 13.5px;
-      margin: 0 0 18px;
-    }
-
-    /* 4 Advantages */
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 10px;
-    }
-    @media (min-width: 520px) {
-      .grid-2 { grid-template-columns: 1fr 1fr; }
-    }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 16px;
-    }
-    .tag-num {
-      font-family: "JetBrains Mono", monospace;
-      font-size: 11px;
+    .handle {
+      font-size: 13px;
       font-weight: 700;
       color: var(--primary);
-      background: var(--primary-soft);
-      padding: 3px 8px;
-      border-radius: 6px;
-      display: inline-block;
-      margin-bottom: 8px;
+      margin-bottom: 4px;
     }
-    .card h3 {
-      font-size: 15.5px;
-      margin: 0 0 5px;
-      font-weight: 700;
+    h1 {
+      font-size: 20px;
+      font-weight: 800;
+      margin: 0 0 6px;
+      letter-spacing: -0.02em;
     }
-    .card p {
+    .bio {
       margin: 0;
       font-size: 13.5px;
       color: var(--ink-muted);
-      line-height: 1.5;
     }
 
-    /* Revenue */
-    .panel {
+    /* Section label */
+    .sec-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: 0.04em;
+      margin: 22px 0 10px;
+      padding-left: 2px;
+    }
+
+    /* Link Buttons */
+    .link-list {
+      display: grid;
+      gap: 10px;
+    }
+    .link-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: var(--radius);
-      overflow: hidden;
+      padding: 15px 16px;
+      text-decoration: none;
+      color: var(--ink);
+      transition: transform 0.12s ease, border-color 0.12s ease;
     }
-    .rev-row {
+    .link-card:active { transform: scale(0.985); }
+    .link-card.featured {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-ink);
+    }
+    .link-card.featured .link-sub {
+      color: rgba(255, 255, 255, 0.85);
+    }
+    .link-card.featured .arrow {
+      color: var(--primary-ink);
+    }
+    .link-left {
       display: flex;
-      justify-content: space-between;
       align-items: center;
       gap: 12px;
-      padding: 14px 16px;
-      border-bottom: 1px solid var(--line);
+      min-width: 0;
     }
-    .rev-row:last-child { border-bottom: none; }
-    .rev-name { font-size: 14.5px; font-weight: 700; }
-    .rev-desc { font-size: 12.5px; color: var(--ink-muted); margin-top: 2px; }
-    .rev-val {
-      font-family: "JetBrains Mono", "Pretendard", monospace;
-      font-size: 13.5px;
+    .link-ico {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: var(--primary-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+    .link-card.featured .link-ico {
+      background: rgba(255, 255, 255, 0.18);
+    }
+    .link-title {
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+    .link-sub {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+    .arrow {
+      font-size: 16px;
+      color: var(--ink-muted);
+      flex-shrink: 0;
+    }
+
+    /* Product Cards */
+    .prod-list {
+      display: grid;
+      gap: 10px;
+    }
+    .prod-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .prod-card:active { transform: scale(0.985); }
+    .prod-info { min-width: 0; }
+    .prod-tag {
+      display: inline-block;
+      font-size: 11px;
       font-weight: 700;
       color: var(--primary);
       background: var(--primary-soft);
-      padding: 5px 10px;
-      border-radius: 999px;
-      white-space: nowrap;
+      padding: 2px 7px;
+      border-radius: 6px;
+      margin-bottom: 4px;
     }
-
-    .flow-strip {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-      margin-top: 12px;
+    .prod-name {
+      font-size: 14.5px;
+      font-weight: 700;
     }
-    @media (min-width: 520px) {
-      .flow-strip { grid-template-columns: repeat(4, 1fr); }
-    }
-    .flow-item {
-      background: var(--surface-tint);
-      border-radius: 12px;
-      padding: 11px 12px;
-      font-size: 12.5px;
+    .prod-meta {
+      font-size: 12px;
       color: var(--ink-muted);
+      margin-top: 2px;
     }
-    .flow-item strong {
-      display: block;
+    .prod-price {
+      text-align: right;
+      flex-shrink: 0;
+    }
+    .price-now {
+      font-family: "JetBrains Mono", "Pretendard", monospace;
+      font-size: 14.5px;
+      font-weight: 800;
       color: var(--primary);
-      font-size: 13px;
-      margin-bottom: 2px;
     }
-
-    /* Tabs */
-    .tabs {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-      margin-bottom: 10px;
-    }
-    .tab-btn {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      color: var(--ink-muted);
-      padding: 7px 13px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .tab-btn.active {
-      background: var(--primary);
-      color: var(--primary-ink);
-      border-color: var(--primary);
-    }
-    .tab-box {
-      display: none;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 16px;
-    }
-    .tab-box.active { display: block; }
-    .tab-box h3 { margin: 0 0 6px; font-size: 15.5px; }
-    .tab-box p { margin: 0; font-size: 13.5px; color: var(--ink-muted); }
-
-    /* Steps */
-    .step {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 18px;
-      margin-bottom: 10px;
-    }
-    .step-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 8px;
-    }
-    .step-pill {
-      font-family: "JetBrains Mono", monospace;
+    .price-orig {
       font-size: 11.5px;
-      font-weight: 700;
-      background: var(--primary);
-      color: var(--primary-ink);
-      padding: 3px 10px;
-      border-radius: 999px;
-    }
-    .step-done {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 12.5px;
       color: var(--ink-muted);
-      cursor: pointer;
+      text-decoration: line-through;
     }
-    .step-done input { width: 15px; height: 15px; accent-color: var(--primary); }
-    .step h3 { margin: 0 0 6px; font-size: 16px; }
-    .step p { margin: 0 0 12px; font-size: 13.5px; color: var(--ink-muted); }
 
-    .code-bar {
+    .more-btn {
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: center;
+      margin-top: 10px;
+      padding: 13px 16px;
       background: var(--surface-tint);
       border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 10px 12px;
-      margin-bottom: 12px;
-    }
-    .code-val {
-      font-family: "JetBrains Mono", monospace;
-      font-size: 15px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      user-select: all;
-      -webkit-user-select: all;
-    }
-    .tip-box {
-      background: var(--warn-bg);
-      color: var(--warn-ink);
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 12.5px;
-      font-weight: 600;
-    }
-
-    /* Accordion */
-    details {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 13px 15px;
-      margin-bottom: 8px;
-    }
-    summary {
-      font-weight: 700;
-      font-size: 14px;
-      cursor: pointer;
-      list-style: none;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    summary::after {
-      content: "+";
-      font-family: "JetBrains Mono", monospace;
-      font-size: 16px;
+      border-radius: 14px;
       color: var(--primary);
-    }
-    details[open] summary::after { content: "−"; }
-    details .ans {
-      margin-top: 10px;
-      padding-top: 10px;
-      border-top: 1px solid var(--line);
-      font-size: 13.5px;
-      color: var(--ink-muted);
-    }
-    .pack-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13px;
-    }
-    .pack-table td {
-      padding: 7px 4px;
-      border-bottom: 1px solid var(--line);
-      vertical-align: top;
-    }
-    .pack-table td:first-child {
+      font-size: 14px;
       font-weight: 700;
-      color: var(--ink);
-      width: 35%;
+      text-decoration: none;
     }
 
     footer {
-      padding: 22px 0 8px;
-      border-top: 1px solid var(--line);
-      font-size: 12px;
+      margin-top: 26px;
+      text-align: center;
+      font-size: 11.5px;
       color: var(--ink-muted);
-      line-height: 1.55;
-    }
-
-    /* Sticky Bottom */
-    .sticky {
-      position: fixed;
-      left: 0; right: 0; bottom: 0;
-      background: var(--surface);
-      border-top: 1px solid var(--line);
-      padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
-      z-index: 20;
-    }
-    .sticky-in {
-      max-width: 640px;
-      margin: 0 auto;
-      display: flex;
-      gap: 8px;
+      line-height: 1.5;
     }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <!-- Hero -->
-    <header class="hero">
-      <div class="badge">하루 20분 · 직장인 파이업 안내서</div>
-      <h1>짧은 시간으로 시작하는 <em>파이업</em>,<br />가입부터 수익까지 한눈에</h1>
-      <p class="hero-sub">
-        근무 중엔 핸드폰도 못 보는 제가 직접 해 보고 핵심만 정리했어요.<br />
-        가입은 1분 무료, 크리에이터 승인 날부터 매일 장려금이 쌓입니다.
-      </p>
-      <div class="check-row">
-        <span>지인 강매 없음</span>
-        <span>얼굴 노출 없음</span>
-        <span>재고 부담 없음</span>
-      </div>
-      <div class="cta-stack">
-        <a href="https://pie-up.com/signup?ref=R6FNFCY4" target="_blank" rel="noopener" class="btn btn-primary">
-          1분 무료 회원가입 하기 →
-        </a>
-        <a href="#steps" class="btn btn-ghost">시작 3단계 보기</a>
-      </div>
+    <header class="profile">
+      <div class="avatar">유진</div>
+      <div class="handle">@entas8971</div>
+      <h1>유진의 파이업 · 뷰티 노트</h1>
+      <p class="bio">근무 중엔 폰 못 보는 직장인의 N잡 기록 🌿</p>
     </header>
 
-    <!-- 4대 장점 -->
-    <section id="why">
-      <div class="kicker">WHY PIE-UP</div>
-      <h2>파이업이 오래 하기 좋은 4가지 이유</h2>
-      <p class="sub">본업이 있어서 시간이 부족할수록 구조가 단순해야 합니다.</p>
-      <div class="grid-2">
-        <div class="card">
-          <span class="tag-num">01 · 짧은 시간</span>
-          <h3>하루 20분이면 충분해요</h3>
-          <p>출퇴근길이나 자기 전 짬내서 글 올리고 소통하면 끝. 긴 영상 편집이나 강의 볼 시간이 없어도 됩니다.</p>
-        </div>
-        <div class="card">
-          <span class="tag-num">02 · 적은 초기비용</span>
-          <h3>사입·강의비가 없어요</h3>
-          <p>수백만 원 물건 사입 없이 내 피부에 맞는 크리에이터 세트 1회(365,000원) 구매로 자격을 얻습니다.</p>
-        </div>
-        <div class="card">
-          <span class="tag-num">03 · 4가지 수익</span>
-          <h3>수익 구조가 여러 갈래예요</h3>
-          <p>세트 소개·링크 판매 수익에 더해 회사 매출에서 매일 나누는 등급·기여 장려금까지 함께 쌓입니다.</p>
-        </div>
-        <div class="card">
-          <span class="tag-num">04 · 자기관리</span>
-          <h3>피부 관리하면서 돈 벌어요</h3>
-          <p>버리는 돈이 아니라 내가 직접 쓰는 룰루뷰 스킨케어로 관리 먼저 하고, 그 후기를 콘텐츠로 씁니다.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 수익 구조 -->
-    <section id="revenue">
-      <div class="kicker">REVENUE</div>
-      <h2>수익 4가지와 정산 흐름</h2>
-      <p class="sub">크리에이터 승인일부터 매출에 따라 매일 적립되고, 매주 금요일 입금됩니다.</p>
-      <div class="panel">
-        <div class="rev-row">
+    <div class="sec-label">파이업 알아보기 &amp; 시작하기</div>
+    <div class="link-list">
+      <a href="https://ytugo98-wq.github.io/pieup/guide.html" target="_blank" rel="noopener" class="link-card featured">
+        <div class="link-left">
+          <div class="link-ico">📘</div>
           <div>
-            <div class="rev-name">01 · 크리에이터 세트 소개</div>
-            <div class="rev-desc">내 링크로 가입한 분이 세트 결제 시 (계정당 1회)</div>
+            <div class="link-title">파이업 시작 가이드 (한눈에 보기)</div>
+            <div class="link-sub">4가지 장점 · 수익 구조 · 가입 3단계 정리</div>
           </div>
-          <span class="rev-val">30,000원</span>
         </div>
-        <div class="rev-row">
-          <div>
-            <div class="rev-name">02 · 링크 판매 적립</div>
-            <div class="rev-desc">내 링크 접속 후 48시간 내 제품 구매 시 (세트 제외)</div>
-          </div>
-          <span class="rev-val">결제액 6%</span>
-        </div>
-        <div class="rev-row">
-          <div>
-            <div class="rev-name">03 · 등급 장려금</div>
-            <div class="rev-desc">등급별 풀을 달성 크리에이터끼리 균등 분배</div>
-          </div>
-          <span class="rev-val">매출 풀 5%</span>
-        </div>
-        <div class="rev-row">
-          <div>
-            <div class="rev-name">04 · 기여 장려금</div>
-            <div class="rev-desc">홍보·판매 기여 크리에이터에게 매일 균등 분배</div>
-          </div>
-          <span class="rev-val">매일 5%</span>
-        </div>
-      </div>
-
-      <div class="flow-strip">
-        <div class="flow-item"><strong>1. 매일 적립</strong>승인일 매출부터 표시</div>
-        <div class="flow-item"><strong>2. 7일 뒤 확정</strong>8일차 0시 금액 고정</div>
-        <div class="flow-item"><strong>3. 출금 신청</strong>월~일 1만 원 단위</div>
-        <div class="flow-item"><strong>4. 금요일 입금</strong>3.3% 공제 후 입금</div>
-      </div>
-    </section>
-
-    <!-- 다단계 오해 풀기 -->
-    <section id="structure">
-      <div class="kicker">NOT MLM</div>
-      <h2>다단계와 확실히 다른 3가지</h2>
-      <p class="sub">가장 많이 물어보시는 부분만 짚어 드립니다.</p>
-      <div class="tabs">
-        <button class="tab-btn active" data-tab="t1">2차 실적 없음</button>
-        <button class="tab-btn" data-tab="t2">유지비 0원</button>
-        <button class="tab-btn" data-tab="t3">회사 직접 처리</button>
-      </div>
-      <div id="t1" class="tab-box active">
-        <h3>내가 직접 소개한 1단계만 인정돼요</h3>
-        <p>내가 소개한 A님이 다른 분 B님을 소개해도 B님은 내 실적에 들어가지 않습니다. 전산에 하위 단계를 집계하는 기능 자체가 없습니다.</p>
-      </div>
-      <div id="t2" class="tab-box">
-        <h3>가입비도, 매달 의무 구매도 없어요</h3>
-        <p>회원가입은 무료이고, 크리에이터 세트(365,000원)도 시작할 때 계정당 1회만 선택합니다. 매달 채워야 할 할당량이 없습니다.</p>
-      </div>
-      <div id="t3" class="tab-box">
-        <h3>결제·배송·환불은 회사가 직접 해요</h3>
-        <p>개인이 재고를 쌓고 택배를 보내는 구조가 아니라, 공식 몰(㈜제이비엠파트너스)이 결제부터 배송·CS까지 전부 처리합니다.</p>
-      </div>
-    </section>
-
-    <!-- 시작 3단계 -->
-    <section id="steps">
-      <div class="kicker">HOW TO START</div>
-      <h2>시작하는 순서 딱 3단계</h2>
-      <p class="sub">무료 가입만 해 두면 적립이 0원이에요. 3단계 ‘크리에이터 신청’까지 마쳐야 적립이 시작됩니다.</p>
-
-      <div class="step">
-        <div class="step-top">
-          <span class="step-pill">STEP 1 · 1분</span>
-          <label class="step-done"><input type="checkbox" data-step="s1" /> 완료</label>
-        </div>
-        <h3>추천 링크로 무료 회원가입</h3>
-        <p>이메일·비밀번호만 입력하면 끝납니다. 가입 단계에서는 결제 금액이 없습니다.</p>
-        <div class="code-bar">
-          <div>
-            <div style="font-size:11px; color:var(--ink-muted);">추천인 코드 (아래 링크로 들어가면 자동 입력)</div>
-            <div class="code-val">R6FNFCY4</div>
-          </div>
-          <span style="font-size:12px; color:var(--primary); font-weight:700;">자동 적용 ✓</span>
-        </div>
-        <a href="https://pie-up.com/signup?ref=R6FNFCY4" target="_blank" rel="noopener" class="btn btn-primary" style="width:100%;">
-          파이업 무료 회원가입 바로가기 →
-        </a>
-      </div>
-
-      <div class="step">
-        <div class="step-top">
-          <span class="step-pill">STEP 2 · 365,000원</span>
-          <label class="step-done"><input type="checkbox" data-step="s2" /> 완료</label>
-        </div>
-        <h3>크리에이터 세트 1회 구매</h3>
-        <p>로그인 후 상단 <strong>[크리에이터 세트]</strong>에서 8종 중 내 피부에 맞는 1세트를 선택합니다. AI 프로그램 2종과 1,000P가 함께 지급됩니다.</p>
-
-        <details>
-          <summary>크리에이터 세트 8종 구성 보기 (모두 365,000원)</summary>
-          <div class="ans">
-            <table class="pack-table">
-              <tr><td>딥 클렌징 케어</td><td>리본 크림 + 딥 클렌저 + 케어 필링젤</td></tr>
-              <tr><td>물광메이크업용</td><td>딥 클렌저 + 케어 필링젤 + 트리플 액티브 미스트</td></tr>
-              <tr><td>기본 피부케어</td><td>딥 클렌저 + 트리플 액티브 미스트 + 리본 크림</td></tr>
-              <tr><td>필링 결케어</td><td>케어 필링젤 + 스피큘 앰플 + 리본 크림</td></tr>
-              <tr><td>각질제거 피부탈각</td><td>딥 클렌저 + 케어 필링젤 + 스피큘 앰플</td></tr>
-              <tr><td>기초 주름케어</td><td>엑티브 엔케이셀 키트 3종(부스터·세럼·리본 크림)</td></tr>
-              <tr><td>탄력 영양케어</td><td>스킨 트랜스포밍 세럼 + 리본 크림 + 트리플 액티브 미스트</td></tr>
-              <tr><td>라이트</td><td>케어 필링젤 + 인퓨젠 3종</td></tr>
-            </table>
-          </div>
-        </details>
-
-        <div class="cta-stack" style="margin-top:10px;">
-          <a href="https://pie-up.com/pack?ref=R6FNFCY4" target="_blank" rel="noopener" class="btn btn-ghost">
-            세트 8종 보러 가기 →
-          </a>
-          <a href="https://pie-up.com/?ref=R6FNFCY4" target="_blank" rel="noopener" class="btn btn-ghost">
-            제품만 먼저 구경하기 →
-          </a>
-        </div>
-      </div>
-
-      <div class="step">
-        <div class="step-top">
-          <span class="step-pill">STEP 3 · 필수</span>
-          <label class="step-done"><input type="checkbox" data-step="s3" /> 완료</label>
-        </div>
-        <h3>상단 [크리에이터] → ‘크리에이터 신청’ 누르기</h3>
-        <p>결제가 확인되면 신청 버튼이 열립니다. 약관 동의 후 제출해 <strong>‘승인’</strong>이 나면 배송 전이라도 그날 매출부터 적립이 시작됩니다.</p>
-        <div class="tip-box">
-          ⚠️ 세트만 사고 신청 버튼을 안 누르면 적립이 0원입니다. 결제 직후 꼭 신청해 주세요!
-        </div>
-      </div>
-    </section>
-
-    <!-- FAQ -->
-    <section id="faq">
-      <div class="kicker">FAQ</div>
-      <h2>자주 묻는 질문</h2>
-      <details>
-        <summary>Q. 무료 가입만 해 두고 나중에 결제해도 되나요?</summary>
-        <div class="ans">네, 가입은 무료입니다. 다만 무료 상태에서는 적립이 0원이고, 세트 구매 후 크리에이터 신청이 승인되어야 적립이 시작됩니다.</div>
-      </details>
-      <details>
-        <summary>Q. 핸드폰 볼 시간이 거의 없는데 가능할까요?</summary>
-        <div class="ans">저도 근무 중엔 핸드폰을 못 봐서 출근 전·퇴근 후 하루 20분 정도만 모아서 글 올리고 소통하는 식으로 운영하고 있습니다.</div>
-      </details>
-      <details>
-        <summary>Q. 세트 구매 후 단순 변심 환불이 되나요?</summary>
-        <div class="ans">제품 봉인을 뜯지 않고 미사용 상태라면 수령 후 7일 이내 청약철회가 가능합니다. 개봉·사용 후에는 제한될 수 있습니다.</div>
-      </details>
-      <details>
-        <summary>Q. 시작 등급(베이직) 35만 원 한도가 뭔가요?</summary>
-        <div class="ans">첫 등급인 베이직은 누적 지급액 35만 원까지 받을 수 있고, 직접 소개 3명이 모이면 스타터로 올라가며 한도가 열립니다.</div>
-      </details>
-    </section>
-
-    <!-- 1:1 오픈채팅 문의 -->
-    <section id="contact">
-      <div class="kicker">1:1 CHAT</div>
-      <h2>가입 전 궁금한 점이 남으셨나요?</h2>
-      <p class="sub">일하는 중에는 답장이 조금 늦을 수 있지만, 확인하는 대로 한 분씩 답변드려요.</p>
-      <a href="https://open.kakao.com/o/sOiIDfVi" target="_blank" rel="noopener" class="btn btn-ghost" style="width:100%;">
-        💬 오픈채팅으로 1:1 문의하기 →
+        <span class="arrow">→</span>
       </a>
-    </section>
 
-    <footer>
-      <strong>안내 및 유의사항</strong><br />
-      · 장려금은 플랫폼 전체 매출과 활동 인원에 따라 매일 달라지며 회사가 수익을 보장하지 않습니다.<br />
-      · 본 페이지의 어떤 상품도 투자·금융상품이 아니며, 화장품은 의약품이 아닙니다.<br />
-      · 룰루뷰(LULUBEU)는 ㈜라콘의 브랜드이며, 파이업 공식 몰의 판매·결제·배송·환불은 ㈜제이비엠파트너스가 직접 처리합니다.
-    </footer>
-  </div>
-
-  <!-- Sticky CTA -->
-  <div class="sticky">
-    <div class="sticky-in">
-      <a href="https://open.kakao.com/o/sOiIDfVi" target="_blank" rel="noopener" class="btn btn-ghost" style="flex:0.9; padding:12px 10px; font-size:13.5px;">
-        오픈채팅 문의
+      <a href="https://pie-up.com/signup?ref=R6FNFCY4" target="_blank" rel="noopener" class="link-card">
+        <div class="link-left">
+          <div class="link-ico">✨</div>
+          <div>
+            <div class="link-title">1분 무료 회원가입 바로가기</div>
+            <div class="link-sub">추천 코드 R6FNFCY4 자동 입력</div>
+          </div>
+        </div>
+        <span class="arrow">→</span>
       </a>
-      <a href="https://pie-up.com/signup?ref=R6FNFCY4" target="_blank" rel="noopener" class="btn btn-primary" style="flex:1.5; padding:12px 14px; font-size:14.5px;">
-        무료 회원가입 바로가기 →
+
+      <a href="https://m.blog.naver.com/ytugo98/224481270040" target="_blank" rel="noopener" class="link-card">
+        <div class="link-left">
+          <div class="link-ico">📝</div>
+          <div>
+            <div class="link-title">네이버 블로그 정리글 보기</div>
+            <div class="link-sub">파이업 구조 · 등급표 상세 설명</div>
+          </div>
+        </div>
+        <span class="arrow">→</span>
+      </a>
+
+      <a href="https://open.kakao.com/o/sOiIDfVi" target="_blank" rel="noopener" class="link-card">
+        <div class="link-left">
+          <div class="link-ico">💬</div>
+          <div>
+            <div class="link-title">1:1 오픈채팅 문의하기</div>
+            <div class="link-sub">궁금한 점 편하게 남겨 주세요</div>
+          </div>
+        </div>
+        <span class="arrow">→</span>
       </a>
     </div>
+
+    <div class="sec-label">룰루뷰(LULUBEU) 베스트 추천템 · 50% OFF</div>
+    <div class="prod-list">
+      <a href="https://pie-up.com/p/nkcell-reborn-cream?ref=R6FNFCY4" target="_blank" rel="noopener" class="prod-card">
+        <div class="prod-info">
+          <span class="prod-tag">BEST · 리뷰 216</span>
+          <div class="prod-name">엔케이셀 리본 크림</div>
+          <div class="prod-meta">시어버터·식물성 오일 고영양 리프팅 크림</div>
+        </div>
+        <div class="prod-price">
+          <div class="price-now">100,000원</div>
+          <div class="price-orig">200,000원</div>
+        </div>
+      </a>
+
+      <a href="https://pie-up.com/p/nkcell-serum?ref=R6FNFCY4" target="_blank" rel="noopener" class="prod-card">
+        <div class="prod-info">
+          <span class="prod-tag">탄력 세럼 · ★4.78</span>
+          <div class="prod-name">엔케이셀 스킨 트렌스포밍 세럼</div>
+          <div class="prod-meta">피부에 부드럽게 밀착되는 탄력 케어</div>
+        </div>
+        <div class="prod-price">
+          <div class="price-now">68,000원</div>
+          <div class="price-orig">136,000원</div>
+        </div>
+      </a>
+
+      <a href="https://pie-up.com/p/uv-tone-up-sun?ref=R6FNFCY4" target="_blank" rel="noopener" class="prod-card">
+        <div class="prod-info">
+          <span class="prod-tag">3중 기능성 · ★5.0</span>
+          <div class="prod-name">엔케이 유브이 엑티브 톤업 선크림</div>
+          <div class="prod-meta">미백·주름개선·자외선차단 가벼운 로션 타입</div>
+        </div>
+        <div class="prod-price">
+          <div class="price-now">52,000원</div>
+          <div class="price-orig">104,000원</div>
+        </div>
+      </a>
+
+      <a href="https://pie-up.com/p/nkcell-kit?ref=R6FNFCY4" target="_blank" rel="noopener" class="prod-card">
+        <div class="prod-info">
+          <span class="prod-tag">베스트 키트 · ★4.92</span>
+          <div class="prod-name">룰루뷰 엑티브 엔케이셀 키트</div>
+          <div class="prod-meta">단계별로 묶은 홈케어 베스트 키트</div>
+        </div>
+        <div class="prod-price">
+          <div class="price-now">220,000원</div>
+          <div class="price-orig">440,000원</div>
+        </div>
+      </a>
+    </div>
+
+    <a href="https://pie-up.com/?ref=R6FNFCY4" target="_blank" rel="noopener" class="more-btn">
+      전체 제품 14종 더 보러 가기 (파이업 공식 몰) →
+    </a>
+
+    <footer>
+      50,000원 이상 무료배송 · 오후 2시 이전 주문 시 당일 발송<br />
+      판매·결제·배송·환불은 파이업 공식 몰(㈜제이비엠파트너스)이 직접 처리합니다.
+    </footer>
   </div>
-
-  <script>
-    document.querySelectorAll('.tab-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
-        document.querySelectorAll('.tab-box').forEach((p) => p.classList.remove('active'));
-        btn.classList.add('active');
-        document.getElementById(btn.dataset.tab).classList.add('active');
-      });
-    });
-
-    document.querySelectorAll('input[data-step]').forEach((cb) => {
-      const key = 'pieup_v2_step_' + cb.dataset.step;
-      if (localStorage.getItem(key) === '1') cb.checked = true;
-      cb.addEventListener('change', () => {
-        localStorage.setItem(key, cb.checked ? '1' : '0');
-      });
-    });
-  </script>
 </body>
 </html>
