@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>파이업 자가진단 · 스레드&amp;블로그</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --surface: #f7f8fa;
+    --border: #e5e7eb;
+    --text: #111827;
+    --muted: #6b7280;
+    --warn-bg: #fef2f2;
+    --warn-border: #fecaca;
+    --warn-text: #991b1b;
+    --ok-bg: #ecfdf5;
+    --ok-border: #a7f3d0;
+    --ok-text: #065f46;
+    --tip-bg: #fffbeb;
+    --tip-border: #fde68a;
+    --tip-text: #92400e;
+    --purple: #8b5cf6;
+    --sky: #0ea5e9;
+    --green: #10b981;
+    --coral: #f43f5e;
+    --orange: #ea580c;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 18px 16px calc(36px + env(safe-area-inset-bottom));
+  }
+  .top-head {
+    margin-bottom: 18px;
+  }
+  .top-head h1 {
+    font-size: 20px;
+    font-weight: 800;
+    margin: 0 0 4px;
+    letter-spacing: -0.02em;
+  }
+  .top-head p {
+    margin: 0;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .step-block {
+    margin-bottom: 28px;
+  }
+  .step-pill {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 16px;
+    border-radius: 999px;
+    color: #fff;
+    font-weight: 800;
+    font-size: 17px;
+    margin-bottom: 14px;
+    letter-spacing: -0.01em;
+  }
+  .step-badge {
+    background: #111827;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 3px 9px;
+    border-radius: 999px;
+    letter-spacing: 0.03em;
+  }
+  .pill-purple { background: var(--purple); }
+  .pill-sky { background: var(--sky); }
+  .pill-green { background: var(--green); }
+  .pill-coral { background: var(--coral); }
+  .pill-orange { background: var(--orange); }
+
+  .label {
+    font-size: 13px;
+    font-weight: 700;
+    margin: 14px 0 8px;
+    color: var(--text);
+  }
+  .sub-note {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin: 4px 0 10px;
+  }
+  .chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .chip {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.12s ease;
+  }
+  .chip.active {
+    background: #111827;
+    color: #fff;
+    border-color: #111827;
+  }
+  .num-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+  @media (max-width: 480px) {
+    .num-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .field-box label {
+    display: block;
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 4px;
+    font-weight: 600;
+  }
+  .input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 700;
+    background: #fff;
+    color: var(--text);
+    font-family: inherit;
+  }
+  .input:focus, textarea.input:focus {
+    outline: none;
+    border-color: #111827;
+  }
+  textarea.input {
+    min-height: 106px;
+    resize: vertical;
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 1.55;
+  }
+  .alert-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 14px;
+  }
+  .alert {
+    padding: 12px 14px;
+    border-radius: 12px;
+    font-size: 13px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+  }
+  .alert.warn {
+    background: var(--warn-bg);
+    border-color: var(--warn-border);
+    color: var(--warn-text);
+  }
+  .alert.ok {
+    background: var(--ok-bg);
+    border-color: var(--ok-border);
+    color: var(--ok-text);
+  }
+  .alert.tip {
+    background: var(--tip-bg);
+    border-color: var(--tip-border);
+    color: var(--tip-text);
+  }
+  .alert-title {
+    font-weight: 800;
+    margin-bottom: 3px;
+  }
+  .info-box {
+    background: var(--surface);
+    border-radius: 14px;
+    padding: 13px 15px;
+    font-size: 13px;
+    color: #374151;
+    margin-bottom: 12px;
+  }
+  .kw-card {
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px;
+    margin-bottom: 10px;
+    background: #fff;
+  }
+  .kw-row {
+    display: grid;
+    grid-template-columns: 1.3fr 0.9fr 1fr auto;
+    gap: 8px;
+    align-items: end;
+  }
+  @media (max-width: 540px) {
+    .kw-row { grid-template-columns: 1fr 1fr; }
+    .kw-row .kw-name-wrap { grid-column: 1 / -1; }
+  }
+  .icon-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    font-size: 16px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .kw-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 10px;
+    font-size: 12.5px;
+  }
+  .check-inline {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .kw-verdict {
+    font-weight: 700;
+  }
+  .btn-outline {
+    border: 1px solid #111827;
+    background: #fff;
+    color: #111827;
+    border-radius: 999px;
+    padding: 8px 16px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .btn-dark {
+    border: 1px solid #111827;
+    background: #111827;
+    color: #fff;
+    border-radius: 999px;
+    padding: 10px 18px;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .accordion {
+    margin-top: 10px;
+    background: var(--surface);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .accordion-btn {
+    width: 100%;
+    text-align: left;
+    border: 0;
+    background: transparent;
+    padding: 11px 14px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text);
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: inherit;
+  }
+  .accordion-body {
+    padding: 0 14px 12px;
+    font-size: 12.5px;
+    color: #4b5563;
+    display: none;
+  }
+  .accordion.open .accordion-body { display: block; }
+
+  .rule-list {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-top: 10px;
+  }
+  .rule-item {
+    padding: 10px 13px;
+    border-radius: 12px;
+    font-size: 13px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+  }
+  .rule-item.pass {
+    background: var(--ok-bg);
+    border-color: var(--ok-border);
+    color: var(--ok-text);
+  }
+  .rule-item.fail {
+    background: var(--warn-bg);
+    border-color: var(--warn-border);
+    color: var(--warn-text);
+  }
+  .rule-title { font-weight: 800; }
+  .rule-sub { font-size: 12px; opacity: 0.9; margin-top: 2px; }
+
+  .cat-block {
+    margin-top: 16px;
+    border-top: 1px solid var(--border);
+    padding-top: 14px;
+  }
+  .cat-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+  .cat-title {
+    font-size: 15px;
+    font-weight: 800;
+  }
+  .cat-count {
+    font-size: 12px;
+    font-weight: 700;
+    background: var(--surface);
+    padding: 3px 9px;
+    border-radius: 999px;
+    color: var(--muted);
+  }
+  .chk-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 9px 10px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 0.1s;
+  }
+  .chk-row:hover { background: var(--surface); }
+  .chk-row input[type="checkbox"] {
+    width: 19px;
+    height: 19px;
+    margin-top: 1px;
+    accent-color: #111827;
+    flex-shrink: 0;
+  }
+  .chk-main { font-size: 13.5px; font-weight: 600; }
+  .chk-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+  .score-hero {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin: 6px 0 4px;
+  }
+  .score-big {
+    font-size: 48px;
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+  .score-sub {
+    font-size: 13.5px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .score-headline {
+    font-size: 16px;
+    font-weight: 800;
+    margin-bottom: 14px;
+  }
+  .bar-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .bar-row {
+    display: grid;
+    grid-template-columns: 96px 1fr 44px;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .bar-track {
+    height: 10px;
+    background: var(--surface);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    transition: width 0.2s ease;
+  }
+  .bar-num {
+    text-align: right;
+    color: var(--muted);
+    font-size: 12.5px;
+  }
+  .fix-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+  .fix-card {
+    background: var(--tip-bg);
+    border: 1px solid var(--tip-border);
+    border-radius: 12px;
+    padding: 11px 13px;
+    font-size: 13px;
+  }
+  .fix-cat {
+    font-size: 11.5px;
+    font-weight: 800;
+    color: var(--tip-text);
+    margin-bottom: 2px;
+  }
+  .fix-title { font-weight: 700; color: var(--text); }
+  .fix-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+  .action-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .copy-preview {
+    margin-top: 10px;
+    padding: 10px 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-size: 12px;
+    white-space: pre-wrap;
+    display: none;
+  }
+  .copy-preview.show { display: block; }
+  .toast {
+    font-size: 12.5px;
+    color: var(--ok-text);
+    font-weight: 700;
+    margin-left: 4px;
+  }
+  .foot-note {
+    margin-top: 26px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--muted);
+    text-align: center;
+    line-height: 1.7;
+  }
+  .foot-note a {
+    color: var(--text);
+    font-weight: 700;
+    text-decoration: underline;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top-head">
+    <h1>🌿 파이업 자가진단 · 스레드 &amp; 블로그</h1>
+    <p>유진쌤 팀 기준 5단계 점검표 · 입력한 내용은 이 브라우저에 자동 저장돼요</p>
+  </div>
+
+  <!-- STEP 1 -->
+  <section class="step-block" id="step1">
+    <div class="step-pill pill-purple"><span class="step-badge">STEP 1</span> 내 숫자 넣기 📝</div>
+
+    <div class="label">블로그 맨 위(최신) 글이 뭐예요?</div>
+    <div class="chip-row" id="blogPostType">
+      <button type="button" class="chip" data-val="as-is">받은 글 그대로</button>
+      <button type="button" class="chip" data-val="edited">받은 글 조금 바꿈</button>
+      <button type="button" class="chip" data-val="original">내가 직접 씀</button>
+    </div>
+
+    <div class="label">최근 숫자</div>
+    <div class="num-grid">
+      <div class="field-box">
+        <label for="dailyVisitors">하루 방문자</label>
+        <input id="dailyVisitors" type="number" class="input" min="0" placeholder="예: 50">
+      </div>
+      <div class="field-box">
+        <label for="inquiries2w">최근 2주 문의</label>
+        <input id="inquiries2w" type="number" class="input" min="0" placeholder="예: 3">
+      </div>
+      <div class="field-box">
+        <label for="signups2w">최근 2주 가입</label>
+        <input id="signups2w" type="number" class="input" min="0" placeholder="예: 0">
+      </div>
+    </div>
+
+    <div class="label">문의는 어땠어요?</div>
+    <div class="chip-row" id="inquiryTrend">
+      <button type="button" class="chip" data-val="dropped">오다가 줄었어요</button>
+      <button type="button" class="chip" data-val="none">처음부터 거의 없어요</button>
+      <button type="button" class="chip" data-val="steady">꾸준히 와요</button>
+    </div>
+
+    <div class="alert-stack" id="step1Alerts"></div>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="step-block" id="step2">
+    <div class="step-pill pill-sky"><span class="step-badge">STEP 2</span> 키워드 점검 🔑</div>
+
+    <div class="info-box">
+      🔍 PC로 <strong>blog.naver.com</strong> 들어가서 키워드를 검색하고 <strong>최신순</strong>으로 바꿔요.
+      최근 24시간 글 수(또는 1시간 내 10개 이상)랑, 맨 위 10개 중에 업체 광고·AI 글이 몇 개인지 세어서 적어주세요.
+    </div>
+    <p class="sub-note">
+      24시간 글 20~30개 이상 + 광고·AI 글 3개 이하가 기준이에요. <strong>황금 키워드</strong>(검색 많고 글 적은 키워드)면 체크해 주세요.
+    </p>
+
+    <div id="kwList"></div>
+    <button type="button" class="btn-outline" id="addKwBtn">+ 키워드 추가</button>
+
+    <div class="accordion" id="aiTipAcc">
+      <button type="button" class="accordion-btn" id="aiTipBtn">
+        <span>🤖 AI·광고 글 알아보는 법</span>
+        <span id="aiTipArrow">▾</span>
+      </button>
+      <div class="accordion-body">
+        1) 제목 패턴이 똑같은 업체 홍보(예: 지역+맛집/시술 할인 안내 반복)<br>
+        2) 첫 문단부터 딱딱한 요약문체·과도한 이모지 나열<br>
+        3) 본문 끝에 전화번호·카톡 문의·상품 링크가 고정으로 달린 글<br>
+        → 상위 10개 중 이런 글이 4개 이상이면 매크로 댓글 효율이 떨어져요.
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="step-block" id="step3">
+    <div class="step-pill pill-green"><span class="step-badge">STEP 3</span> 댓글 점검 💬</div>
+
+    <div class="info-box">
+      ✏️ <strong>공감 + 후킹 + 초대</strong><br>
+      공감은 키워드 타겟에 맞게, 후킹은 어떤 이득인지 금액까지 확실하게, 초대는 내 블로그로 오게!
+      공감은 빠져도 되지만 <strong>후킹</strong>이랑 <strong>초대</strong>는 꼭 있어야 해요.
+    </div>
+
+    <div class="label">돌리는 댓글 문구를 그대로 붙여넣어 보세요</div>
+    <textarea id="commentInput" class="input" placeholder="예: 월급만으론 턱없이 부족해서 퇴근 후 30분씩 파이업 시작했어요. 요즘 매달 30~50만원씩 부수입 만드는 루틴 블로그에 정리해 뒀어요. 궁금하시면 제 블로그 한번 읽어보세요!"></textarea>
+
+    <div class="label" id="commentSummary" style="margin-top:12px;">문구를 넣으면 자동으로 점검해 드려요</div>
+    <div class="rule-list" id="commentRules"></div>
+    <p class="sub-note">자동 키워드 판정이라 참고용이에요. 최종 판단은 STEP 4 댓글 항목으로 체크해 주세요.</p>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step-block" id="step4">
+    <div class="step-pill pill-coral"><span class="step-badge">STEP 4</span> 하나씩 체크하기 ✅</div>
+    <p class="sub-note">지금 상태 그대로 체크해요. 아직 안 한 건 비워두면 돼요.</p>
+    <div id="checklistRoot"></div>
+  </section>
+
+  <!-- STEP 5 -->
+  <section class="step-block" id="step5">
+    <div class="step-pill pill-orange"><span class="step-badge">STEP 5</span> 내 결과 🏁</div>
+
+    <div class="score-hero">
+      <div class="score-big" id="totalScore">0</div>
+      <div class="score-sub" id="totalChecked">점 · 0/48개 체크</div>
+    </div>
+    <div class="score-headline" id="scoreHeadline">기본 세팅부터 다시 해봐요</div>
+
+    <div class="bar-list" id="catBars"></div>
+
+    <div class="label">먼저 고칠 것 3개</div>
+    <div class="fix-list" id="fixList"></div>
+
+    <div class="action-row">
+      <button type="button" class="btn-dark" id="copyBtn">📋 결과 요약 열기</button>
+      <button type="button" class="btn-outline" id="resetBtn">처음부터 다시</button>
+      <span class="toast" id="copyToast"></span>
+    </div>
+    <pre class="copy-preview" id="copyPreview" style="user-select:all;-webkit-user-select:all;"></pre>
+  </section>
+
+  <div class="foot-note">
+    유진쌤 팀 자료예요 · 링크를 받은 분은 그대로 써도 됩니다<br>
+    <a href="https://ytugo98-wq.github.io/pieup/guide.html">파이업 시작 가이드</a> ·
+    <a href="https://ytugo98-wq.github.io/pieup/">프로필 링크 허브</a>
+  </div>
+</div>
+
+<script>
+(function() {
+  const CATEGORIES = [
+    {
+      id: "kw",
+      name: "🔑 키워드",
+      color: "#0ea5e9",
+      items: [
+        ["키워드를 PC로 네이버 블로그에서 직접 검색해 봤다", "모바일 말고 PC로 blog.naver.com 들어가서 최신순으로 확인"],
+        ["1시간 내 신규글 10개 이상(또는 24시간 20~30개+) 올라오는 키워드다", "새 글이 활발해야 매크로 댓글 노출이 잘 돼요"],
+        ["맨 위 10개 중 업체 광고·AI 도배 글이 3개 이하인 클린 키워드다", "개인 블로거가 많은 키워드일수록 반응률이 높아요"],
+        ["타겟(20~30대 개인 블로거 등)에 맞는 키워드 35~42개를 세팅했다", "7그룹 × 5~6개 기준으로 일주일 단위로 돌리기"],
+        ["매주 1회 이상 반응 없는 키워드를 실검증 새 키워드로 교체한다", "방문자 70명 미만이면 키워드부터 점검"],
+        ["황금 키워드(검색은 많고 글은 적은 키워드)도 섞어 테스트한다", "일반 고볼륨 키워드와 균형 맞추기"],
+        ["봇 돌릴 때 하루 5~7개씩 그룹을 나눠서 돌린다", "같은 키워드 반복 대신 요일별 그룹 분산"]
+      ]
+    },
+    {
+      id: "cmt",
+      name: "💬 댓글",
+      color: "#8b5cf6",
+      items: [
+        ["첫 줄에 상대가 멈출 만한 공감·질문 훅이 있다", "타겟 일상과 이어지는 한 줄 훅"],
+        ["후킹에 어떤 이득인지 확실하게 들어 있다", "'좋은 정보 있어요' 말고, 뭘 얻는지 바로 보이게"],
+        ["후킹에 금액(또는 구체적 숫자)이 들어가 있다", "금액이나 시간 숫자가 있어야 눈에 걸려요"],
+        ["마지막에 내 블로그로 오라는 초대 문구가 있다", "'궁금하면 제 블로그 놀러오세요', '블로그에 정리해 뒀어요'"],
+        ["댓글 길이가 4~6줄 정도로 읽기 편하게 줄바꿈돼 있다", "한 덩어리 장문은 스킵되기 쉬워요"],
+        ["30개 안팎의 서로 다른 문구를 랜덤으로 돌린다", "동일 문구 반복 스팸 방지"],
+        ["댓글에 외부 링크나 직접 가입 권유를 넣지 않았다", "댓글은 궁금증만, 자세한 내용은 블로그에서"]
+      ]
+    },
+    {
+      id: "blog",
+      name: "📝 블로그 글",
+      color: "#10b981",
+      items: [
+        ["맨 위(최신) 글에 파이업 4대 장점이 다 들어가 있다", "짧은 시간·적은 초기비용·여러 수익구조·자기 관리"],
+        ["첫 화면 스크롤 전에 왜 읽어야 하는지 후킹이 있다", "제목과 도입 3줄에서 시선 잡기"],
+        ["글 중간·하단에 오픈카톡 문의 링크가 잘 보이게 걸려 있다", "읽고 바로 물어볼 수 있게 동선 열기"],
+        ["모바일(m.blog.naver.com)에서 줄바꿈·가독성이 깔끔하다", "대부분 모바일로 유입돼요"],
+        ["멘티에게 내 루틴·노션 가이드를 복제해 준다는 차별점이 보인다", "유진쌤 팀만의 강점 어필"],
+        ["가입·교육·수익 발생 흐름이 이해하기 쉽게 정리돼 있다", "초보자가 막연해하지 않게 단계 설명"],
+        ["과장·허위 수익 문구 없이 현실적이고 신뢰감 있게 썼다", "지나친 과장은 오히려 문의를 막아요"],
+        ["스레드 프로필 허브·첫 댓글에서도 이 글로 자연스럽게 이어진다", "블로그-스레드 유입 하나로 묶기"]
+      ]
+    },
+    {
+      id: "own",
+      name: "✍️ 직접 쓴 글",
+      color: "#f59e0b",
+      items: [
+        ["받은 글 복붙 외에 내 실제 경험·상황이 들어간 글이 있다", "현장일 병행·시간 부족 등 나만의 스토리"],
+        ["내가 파이업을 선택한 이유가 진솔하게 담겼다", "비슷한 상황의 20~30대 공감을 끌어내요"],
+        ["내 말투(친근하고 솔직한 톤)로 자연스럽게 다듬어 썼다", "기계적인 복붙 느낌 줄이기"],
+        ["제품 사용 후기나 일상 글이 블로그에 2개 이상 쌓여 있다", "블로그 신뢰도와 체류시간 올라가요"],
+        ["원본과 비교했을 때 핵심 수익·초기비용 설명이 빠지지 않았다", "말투만 바꾸고 핵심 정보는 유지"],
+        ["제목에 사람들이 검색할 만한 단어가 자연스럽게 들어간다", "검색 유입까지 노리기"],
+        ["사진·이미지가 깨지거나 흐리지 않다", "깔끔한 첫인상 유지"],
+        ["발행 후 내 폰으로 직접 처음부터 끝까지 읽어 봤다", "오탈자·어색한 줄바꿈 체크"],
+        ["멘티도 따라 쓸 수 있게 내 팁을 정리해 두었다", "팀 복제 자산 만들기"]
+      ]
+    },
+    {
+      id: "threads",
+      name: "🧵 스레드",
+      color: "#ea580c",
+      items: [
+        ["프로필 소개글에 하는 일과 행동 유도('아래 링크에 👇')가 명확하다", "들어온 사람이 바로 링크를 누르게"],
+        ["프로필 링크에 허브·랜딩·블로그·오픈카톡이 한 번에 연결된다", "유진쌤의 비밀장부 허브 등 최신 유지"],
+        ["하루 소통 루틴(스하리·반하리)을 시간대 나눠 꾸준히 돌린다", "새벽·아침·점심·저녁·밤 11시 안전 분산"],
+        ["일상글과 홍보글 비율이 맞고 홍보글 첫 줄 훅이 살아 있다", "자책형·현실형·도발형 등 첫 줄 테스트"],
+        ["홍보글 본문 외부 링크 도배를 피하고 노출 막힘을 관리한다", "필요 시 첫 댓글 링크 유입 테스트만 활용"],
+        ["홍보글 게시 30분 뒤 조회수를 체크해 먹히는 훅·시간대를 본다", "0~10 막힘인지 200+ 반응인지 기록"],
+        ["내 글에 달린 대화성 댓글에는 직접 답글을 달아 관계를 만든다", "소통 계정 지수 올리기"],
+        ["주 1회 조회수 낮은 홍보글을 점검·보관해 피드를 깔끔하게 유지한다", "일요일 주간 성과 체크 활용"]
+      ]
+    },
+    {
+      id: "steady",
+      name: "🔥 꾸준함",
+      color: "#6366f1",
+      items: [
+        ["주 5일 이상 블로그 매크로 또는 스레드 루틴을 유지한다", "끊기지 않고 쌓이는 게 제일 커요"],
+        ["매주 1회 블로그 방문자 수·스레드 팔로워·문의를 기록한다", "숫자가 보여야 개선점을 찾아요"],
+        ["며칠 반응 없다고 바로 접지 않고 1~2주 단위로 테스트한다", "키워드·훅 변경 효과는 며칠 봐야 알아요"],
+        ["문의가 오면 카톡 상담 6단계 흐름대로 빠르게 응대한다", "기회 놓치지 않기"],
+        ["내 자동화 루틴·자료를 멘티에게도 그대로 전수할 준비가 돼 있다", "노션 가이드 + 루틴 시스템"]
+      ]
+    },
+    {
+      id: "ban",
+      name: "🚫 금지",
+      color: "#0ea5e9",
+      items: [
+        ["블로그 댓글·스레드 본문에 가입 링크를 무작정 도배하지 않는다", "계정 제한·노출 저하 1순위 원인"],
+        ["같은 시간대·같은 문구만 반복해 스팸/제한 경고를 부르지 않는다", "시간 분산 + 문구 로테이션"],
+        ["검증 안 된 업체 광고 도배 키워드를 그대로 돌리지 않는다", "방문자 0명·스팸 타겟 방지"],
+        ["과장 수익 인증이나 타인 비방 문구를 쓰지 않는다", "신뢰도·계정 안전 지키기"]
+      ]
+    }
+  ];
+
+  // Storage helpers (key-by-key in localStorage)
+  const lsGet = (k, def) => {
+    try { const v = localStorage.getItem(k); return v === null ? def : v; } catch { return def; }
+  };
+  const lsSet = (k, v) => {
+    try { localStorage.setItem(k, String(v)); } catch {}
+  };
+
+  // Elements
+  const blogPostTypeEl = document.getElementById("blogPostType");
+  const dailyVisitorsEl = document.getElementById("dailyVisitors");
+  const inquiries2wEl = document.getElementById("inquiries2w");
+  const signups2wEl = document.getElementById("signups2w");
+  const inquiryTrendEl = document.getElementById("inquiryTrend");
+  const step1AlertsEl = document.getElementById("step1Alerts");
+
+  const kwListEl = document.getElementById("kwList");
+  const addKwBtn = document.getElementById("addKwBtn");
+  const aiTipAcc = document.getElementById("aiTipAcc");
+  const aiTipBtn = document.getElementById("aiTipBtn");
+  const aiTipArrow = document.getElementById("aiTipArrow");
+
+  const commentInputEl = document.getElementById("commentInput");
+  const commentSummaryEl = document.getElementById("commentSummary");
+  const commentRulesEl = document.getElementById("commentRules");
+
+  const checklistRootEl = document.getElementById("checklistRoot");
+  const totalScoreEl = document.getElementById("totalScore");
+  const totalCheckedEl = document.getElementById("totalChecked");
+  const scoreHeadlineEl = document.getElementById("scoreHeadline");
+  const catBarsEl = document.getElementById("catBars");
+  const fixListEl = document.getElementById("fixList");
+  const copyBtn = document.getElementById("copyBtn");
+  const resetBtn = document.getElementById("resetBtn");
+  const copyToastEl = document.getElementById("copyToast");
+  const copyPreviewEl = document.getElementById("copyPreview");
+
+  // Load saved STEP 1
+  let postType = lsGet("sc_post_type", "");
+  let trend = lsGet("sc_inquiry_trend", "");
+  dailyVisitorsEl.value = lsGet("sc_visitors", "");
+  inquiries2wEl.value = lsGet("sc_inquiries", "");
+  signups2wEl.value = lsGet("sc_signups", "");
+  commentInputEl.value = lsGet("sc_comment", "");
+
+  function syncChips(container, activeVal) {
+    container.querySelectorAll(".chip").forEach(btn => {
+      btn.classList.toggle("active", btn.dataset.val === activeVal);
+    });
+  }
+  syncChips(blogPostTypeEl, postType);
+  syncChips(inquiryTrendEl, trend);
+
+  blogPostTypeEl.addEventListener("click", e => {
+    const btn = e.target.closest(".chip");
+    if (!btn) return;
+    postType = btn.dataset.val;
+    lsSet("sc_post_type", postType);
+    syncChips(blogPostTypeEl, postType);
+    renderStep1Alerts();
+  });
+
+  inquiryTrendEl.addEventListener("click", e => {
+    const btn = e.target.closest(".chip");
+    if (!btn) return;
+    trend = btn.dataset.val;
+    lsSet("sc_inquiry_trend", trend);
+    syncChips(inquiryTrendEl, trend);
+    renderStep1Alerts();
+  });
+
+  [
+    [dailyVisitorsEl, "sc_visitors"],
+    [inquiries2wEl, "sc_inquiries"],
+    [signups2wEl, "sc_signups"]
+  ].forEach(([el, key]) => {
+    el.addEventListener("input", () => {
+      lsSet(key, el.value);
+      renderStep1Alerts();
+    });
+  });
+
+  function renderStep1Alerts() {
+    const rawV = String(dailyVisitorsEl.value || "").trim();
+    const rawInq = String(inquiries2wEl.value || "").trim();
+    const rawSig = String(signups2wEl.value || "").trim();
+    const v = Number(rawV || 0);
+    const inq = Number(rawInq || 0);
+    const sig = Number(rawSig || 0);
+    const alerts = [];
+
+    // 아직 아무 숫자도 넣지 않은 상태에서는 점검 대신 안내만 보여줘요
+    if (rawV === "" && rawInq === "" && rawSig === "") {
+      step1AlertsEl.innerHTML = `<div class="alert"><div class="alert-title">📝 최근 숫자를 넣어 주세요</div><div>하루 방문자·최근 2주 문의·가입을 적으면 바로 점검 결과가 나와요. 모르면 비워 두고 STEP 4 체크리스트부터 봐도 괜찮아요.</div></div>`;
+      return;
+    }
+
+    if (v < 70) {
+      alerts.push({
+        cls: "warn",
+        title: "⚠️ 방문자가 적어요 (키워드 문제)",
+        body: `하루 ${v}명이면 기준(70명)보다 적어요. 키워드부터 바꿔요. STEP 2에서 최근 글 수랑 광고/AI 글 수부터 적어보세요.`
+      });
+    }
+    if (inq < 3) {
+      const editHint = postType === "as-is"
+        ? "받은 글 그대로인데 문의가 적다면 방문자 수(키워드)나 댓글 후킹을 먼저 늘려야 해요."
+        : "원본이랑 나란히 놓고 후킹, 수익 설명, 초기비용, 문의 유도 중에 빠지거나 약해진 게 없는지 봐주세요.";
+      alerts.push({
+        cls: "warn",
+        title: "⚠️ 문의가 적어요 (유입·글 점검)",
+        body: `2주면 최소 3~4건쯤 와야 하는데 ${inq}건이에요. ${editHint}`
+      });
+    }
+    if (inq >= 3 && sig === 0) {
+      alerts.push({
+        cls: "tip",
+        title: "💡 문의는 오는데 가입이 없어요",
+        body: "유입은 되고 있으니 오픈카톡 6단계 상담 흐름과 첫 응대 속도를 점검해 봐요."
+      });
+    }
+    if (alerts.length === 0) {
+      alerts.push({
+        cls: "ok",
+        title: "✅ 기본 숫자가 안정권이에요",
+        body: `방문자 ${v}명 · 2주 문의 ${inq}건 · 가입 ${sig}건으로 흐름이 잡혀 있어요. 아래 체크리스트로 빠진 부분만 채워 봐요.`
+      });
+    }
+    step1AlertsEl.innerHTML = alerts.map(a =>
+      `<div class="alert ${a.cls}"><div class="alert-title">${a.title}</div><div>${a.body}</div></div>`
+    ).join("");
+  }
+
+  // STEP 2 Keywords
+  let keywords = [];
+  try {
+    keywords = JSON.parse(lsGet("sc_keywords", "[]"));
+  } catch { keywords = []; }
+  if (!Array.isArray(keywords) || keywords.length === 0) {
+    keywords = [{ name: "", posts24h: "", aiCount: "", golden: false }];
+  }
+
+  function saveKeywords() {
+    lsSet("sc_keywords", JSON.stringify(keywords));
+  }
+
+  function getKwVerdict(kw) {
+    if (kw.golden) return { text: "✨ 황금 키워드 통과", color: "#065f46" };
+    if (kw.posts24h === "" && kw.aiCount === "") return { text: "글 수랑 광고·AI 글 수를 적으면 판정이 나와요.", color: "#6b7280" };
+    const p = Number(kw.posts24h || 0);
+    const a = Number(kw.aiCount || 0);
+    if (p >= 20 && a <= 3) return { text: "✅ 통과 (클린 · 고볼륨)", color: "#065f46" };
+    if (p < 20 && a > 3) return { text: "❌ 글 수 부족 + 광고/AI 많음 — 교체 추천", color: "#991b1b" };
+    if (p < 20) return { text: "❌ 24시간 글 수 부족 (20개 미만) — 교체 추천", color: "#991b1b" };
+    return { text: "⚠️ 상위 10개 중 광고·AI 글이 4개 이상 — 주의", color: "#92400e" };
+  }
+
+  function renderKeywords() {
+    kwListEl.innerHTML = keywords.map((kw, idx) => {
+      const v = getKwVerdict(kw);
+      return `
+        <div class="kw-card" data-idx="${idx}">
+          <div class="kw-row">
+            <div class="field-box kw-name-wrap">
+              <label>키워드</label>
+              <input type="text" class="input kw-name" placeholder="예: 성수 브런치" value="${escapeHtml(kw.name)}">
+            </div>
+            <div class="field-box">
+              <label>24시간 글 수</label>
+              <input type="number" class="input kw-posts" min="0" placeholder="예: 32" value="${escapeHtml(kw.posts24h)}">
+            </div>
+            <div class="field-box">
+              <label>맨 위 10개 중 AI·광고</label>
+              <input type="number" class="input kw-ai" min="0" max="10" placeholder="예: 2" value="${escapeHtml(kw.aiCount)}">
+            </div>
+            <button type="button" class="icon-btn kw-del" title="삭제">×</button>
+          </div>
+          <div class="kw-foot">
+            <label class="check-inline">
+              <input type="checkbox" class="kw-golden" ${kw.golden ? "checked" : ""}>
+              <span>황금 키워드예요</span>
+            </label>
+            <span class="kw-verdict" style="color:${v.color}">${v.text}</span>
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  kwListEl.addEventListener("input", e => {
+    const card = e.target.closest(".kw-card");
+    if (!card) return;
+    const idx = Number(card.dataset.idx);
+    if (e.target.classList.contains("kw-name")) keywords[idx].name = e.target.value;
+    if (e.target.classList.contains("kw-posts")) keywords[idx].posts24h = e.target.value;
+    if (e.target.classList.contains("kw-ai")) keywords[idx].aiCount = e.target.value;
+    saveKeywords();
+    const v = getKwVerdict(keywords[idx]);
+    const vEl = card.querySelector(".kw-verdict");
+    vEl.textContent = v.text;
+    vEl.style.color = v.color;
+  });
+
+  kwListEl.addEventListener("change", e => {
+    const card = e.target.closest(".kw-card");
+    if (!card) return;
+    const idx = Number(card.dataset.idx);
+    if (e.target.classList.contains("kw-golden")) {
+      keywords[idx].golden = e.target.checked;
+      saveKeywords();
+      renderKeywords();
+    }
+  });
+
+  kwListEl.addEventListener("click", e => {
+    const del = e.target.closest(".kw-del");
+    if (!del) return;
+    const idx = Number(del.closest(".kw-card").dataset.idx);
+    if (keywords.length === 1) {
+      keywords[0] = { name: "", posts24h: "", aiCount: "", golden: false };
+    } else {
+      keywords.splice(idx, 1);
+    }
+    saveKeywords();
+    renderKeywords();
+  });
+
+  addKwBtn.addEventListener("click", () => {
+    keywords.push({ name: "", posts24h: "", aiCount: "", golden: false });
+    saveKeywords();
+    renderKeywords();
+  });
+
+  aiTipBtn.addEventListener("click", () => {
+    const open = aiTipAcc.classList.toggle("open");
+    aiTipArrow.textContent = open ? "▴" : "▾";
+  });
+
+  // STEP 3 Comment Analyzer
+  function analyzeComment(text) {
+    const t = text.trim();
+    const empathyRe = /(저도|요즘|힘들|부족|피곤|바쁘|직장|알바|퇴근|육아|고민|공감|잘\s*보고|글\s*좋|응원|화이팅|파이팅|멋지)/;
+    const benefitRe = /(수익|부업|부수입|돈|용돈|월급|수입|벌|적립|재테크|투잡|파이업|루틴|매출|생활비|수수료)/;
+    const amountRe = /(\d+\s*(만\s*원|만원|천\s*원|천원|원|%|배|분|시간)|[0-9]{2,})/;
+    const inviteRe = /(블로그|놀러|읽어|구경|방문|프로필|정리해|공개|써놨|남겼|보러)/;
+
+    const empathyMatch = t.match(empathyRe);
+    const benefitMatch = t.match(benefitRe);
+    const amountMatch = t.match(amountRe);
+    const inviteMatch = t.match(inviteRe);
+
+    const missing = [];
+    if (!benefitMatch) missing.push("이득");
+    if (!amountMatch) missing.push("금액(숫자)");
+    if (!inviteMatch) missing.push("초대");
+
+    return { t, empathyMatch, benefitMatch, amountMatch, inviteMatch, missing };
+  }
+
+  function renderCommentAnalysis() {
+    const res = analyzeComment(commentInputEl.value);
+    if (!res.t) {
+      commentSummaryEl.textContent = "문구를 넣으면 자동으로 점검해 드려요";
+    } else if (res.missing.length === 0) {
+      commentSummaryEl.textContent = "좋아요! 후킹 · 금액 · 초대가 다 들어갔어요 ✅";
+    } else {
+      commentSummaryEl.textContent = `두루뭉실해요. ${res.missing.join(", ")}이(가) 빠졌어요`;
+    }
+
+    const rules = [
+      {
+        cls: res.empathyMatch ? "pass" : "",
+        icon: res.empathyMatch ? "✅" : "—",
+        title: "공감 (없어도 돼요)",
+        sub: res.empathyMatch ? `찾은 말: "${res.empathyMatch[0]}"` : "타겟에 맞는 공감 한 줄 있으면 더 좋아요"
+      },
+      {
+        cls: res.t ? (res.benefitMatch ? "pass" : "fail") : "",
+        icon: res.t ? (res.benefitMatch ? "✅" : "✕") : "•",
+        title: "후킹: 어떤 이득인지",
+        sub: res.benefitMatch ? `찾은 말: "${res.benefitMatch[0]}"` : "뭘 얻을 수 있는지가 안 보여요"
+      },
+      {
+        cls: res.t ? (res.amountMatch ? "pass" : "fail") : "",
+        icon: res.t ? (res.amountMatch ? "✅" : "✕") : "•",
+        title: "후킹: 금액 · 숫자",
+        sub: res.amountMatch ? `찾은 말: "${res.amountMatch[0]}"` : "금액이나 시간 숫자를 넣어주세요"
+      },
+      {
+        cls: res.t ? (res.inviteMatch ? "pass" : "fail") : "",
+        icon: res.t ? (res.inviteMatch ? "✅" : "✕") : "•",
+        title: "초대: 내 블로그로",
+        sub: res.inviteMatch ? `찾은 말: "${res.inviteMatch[0]}"` : "블로그로 와서 읽어보라는 말이 없어요"
+      }
+    ];
+
+    commentRulesEl.innerHTML = rules.map(r => `
+      <div class="rule-item ${r.cls}">
+        <div class="rule-title">${r.icon} ${r.title}</div>
+        <div class="rule-sub">${r.sub}</div>
+      </div>
+    `).join("");
+  }
+
+  commentInputEl.addEventListener("input", () => {
+    lsSet("sc_comment", commentInputEl.value);
+    renderCommentAnalysis();
+    renderResults();
+  });
+
+  // STEP 4 Checklist (each item saved individually as sc_chk_{cat}_{idx})
+  function isChecked(catId, idx) {
+    return lsGet(`sc_chk_${catId}_${idx}`, "0") === "1";
+  }
+  function setChecked(catId, idx, val) {
+    lsSet(`sc_chk_${catId}_${idx}`, val ? "1" : "0");
+  }
+
+  function renderChecklist() {
+    checklistRootEl.innerHTML = CATEGORIES.map(cat => {
+      const done = cat.items.filter((_, i) => isChecked(cat.id, i)).length;
+      return `
+        <div class="cat-block" data-cat="${cat.id}">
+          <div class="cat-head">
+            <div class="cat-title">${cat.name}</div>
+            <div class="cat-count" id="cnt_${cat.id}">${done}/${cat.items.length}</div>
+          </div>
+          ${cat.items.map(([title, sub], i) => `
+            <label class="chk-row">
+              <input type="checkbox" data-cat="${cat.id}" data-idx="${i}" ${isChecked(cat.id, i) ? "checked" : ""}>
+              <div>
+                <div class="chk-main">${title}</div>
+                <div class="chk-sub">${sub}</div>
+              </div>
+            </label>
+          `).join("")}
+        </div>
+      `;
+    }).join("");
+  }
+
+  checklistRootEl.addEventListener("change", e => {
+    const inp = e.target;
+    if (inp.type !== "checkbox") return;
+    const catId = inp.dataset.cat;
+    const idx = Number(inp.dataset.idx);
+    setChecked(catId, idx, inp.checked);
+    const cat = CATEGORIES.find(c => c.id === catId);
+    const done = cat.items.filter((_, i) => isChecked(catId, i)).length;
+    document.getElementById(`cnt_${catId}`).textContent = `${done}/${cat.items.length}`;
+    renderResults();
+  });
+
+  // STEP 5 Results
+  function renderResults() {
+    let totalItems = 0;
+    let totalDone = 0;
+    const catStats = CATEGORIES.map(cat => {
+      const done = cat.items.filter((_, i) => isChecked(cat.id, i)).length;
+      totalItems += cat.items.length;
+      totalDone += done;
+      return { cat, done, total: cat.items.length };
+    });
+
+    const score = Math.round((totalDone / totalItems) * 100);
+    totalScoreEl.textContent = score;
+    totalCheckedEl.textContent = `점 · ${totalDone}/${totalItems}개 체크`;
+
+    let headline = "기본 세팅부터 다시 해봐요";
+    if (score >= 85) headline = "세팅이 탄탄해요! 이제 노출·유입만 밀어붙여요 🚀";
+    else if (score >= 65) headline = "거의 다 잡혔어요, 빈 부분 3개만 채워요";
+    else if (score >= 40) headline = "절반은 왔어요! 키워드·후킹부터 다듬어 봐요";
+    scoreHeadlineEl.textContent = headline;
+
+    catBarsEl.innerHTML = catStats.map(({ cat, done, total }) => {
+      const pct = Math.round((done / total) * 100);
+      return `
+        <div class="bar-row">
+          <div>${cat.name}</div>
+          <div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${cat.color}"></div></div>
+          <div class="bar-num">${done}/${total}</div>
+        </div>
+      `;
+    }).join("");
+
+    // Pick top 3 fixes (priority: kw -> cmt -> threads -> blog -> own -> steady -> ban)
+    const priorityOrder = ["kw", "cmt", "threads", "blog", "own", "steady", "ban"];
+    const fixes = [];
+    for (const cid of priorityOrder) {
+      const cat = CATEGORIES.find(c => c.id === cid);
+      for (let i = 0; i < cat.items.length; i++) {
+        if (!isChecked(cid, i)) {
+          fixes.push({ catName: cat.name, title: cat.items[i][0], sub: cat.items[i][1] });
+          if (fixes.length >= 3) break;
+        }
+      }
+      if (fixes.length >= 3) break;
+    }
+
+    if (fixes.length === 0) {
+      fixListEl.innerHTML = `<div class="alert ok"><div class="alert-title">🎉 48개 항목 모두 완료!</div><div>유진쌤 팀 루틴이 완벽하게 돌아가고 있어요.</div></div>`;
+    } else {
+      fixListEl.innerHTML = fixes.map(f => `
+        <div class="fix-card">
+          <div class="fix-cat">${f.catName}</div>
+          <div class="fix-title">${f.title}</div>
+          <div class="fix-sub">${f.sub}</div>
+        </div>
+      `).join("");
+    }
+  }
+
+  function buildSummaryText() {
+    const v = dailyVisitorsEl.value || 0;
+    const inq = inquiries2wEl.value || 0;
+    const sig = signups2wEl.value || 0;
+    const score = totalScoreEl.textContent;
+    const checked = totalCheckedEl.textContent;
+    const lines = [
+      `[파이업 자가진단 결과]`,
+      `• 점수: ${score}${checked}`,
+      `• 최근 숫자: 하루 방문자 ${v}명 / 2주 문의 ${inq}건 / 2주 가입 ${sig}건`,
+      `• 영역별:`
+    ];
+    CATEGORIES.forEach(cat => {
+      const done = cat.items.filter((_, i) => isChecked(cat.id, i)).length;
+      lines.push(`  - ${cat.name}: ${done}/${cat.items.length}`);
+    });
+    const fixes = Array.from(fixListEl.querySelectorAll(".fix-title")).map((el, i) => `${i + 1}. ${el.textContent}`);
+    if (fixes.length) {
+      lines.push(`• 먼저 고칠 것 3개:`);
+      fixes.forEach(f => lines.push(`  ${f}`));
+    }
+    return lines.join("\n");
+  }
+
+  copyBtn.addEventListener("click", () => {
+    const text = buildSummaryText();
+    copyPreviewEl.textContent = text;
+    copyPreviewEl.classList.add("show");
+    try {
+      const range = document.createRange();
+      range.selectNodeContents(copyPreviewEl);
+      const sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+    } catch {}
+    copyToastEl.textContent = "아래 상자를 길게 눌러 복사하세요!";
+    setTimeout(() => { copyToastEl.textContent = ""; }, 3000);
+  });
+
+  resetBtn.addEventListener("click", () => {
+    try {
+      Object.keys(localStorage).forEach(k => {
+        if (k.startsWith("sc_")) localStorage.removeItem(k);
+      });
+    } catch {}
+    postType = "";
+    trend = "";
+    dailyVisitorsEl.value = "";
+    inquiries2wEl.value = "";
+    signups2wEl.value = "";
+    commentInputEl.value = "";
+    keywords = [{ name: "", posts24h: "", aiCount: "", golden: false }];
+    syncChips(blogPostTypeEl, postType);
+    syncChips(inquiryTrendEl, trend);
+    copyPreviewEl.classList.remove("show");
+    renderStep1Alerts();
+    renderKeywords();
+    renderCommentAnalysis();
+    renderChecklist();
+    renderResults();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  function escapeHtml(s) {
+    return String(s || "")
+      .replace(/&/g, "&amp;")
+      .replace(/"/g, "&quot;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;");
+  }
+
+  renderStep1Alerts();
+  renderKeywords();
+  renderCommentAnalysis();
+  renderChecklist();
+  renderResults();
+})();
+</script>
+</body>
+</html>
