@@ -6,341 +6,292 @@
   <title>유진쌤의 비밀장부 · 파이업</title>
   <style>
     :root {
-      --bg: #F6FBF8;
+      --bg: #FAF8F4;
       --surface: #FFFFFF;
-      --surface-tint: #ECF6F0;
-      --ink: #131B16;
-      --ink-muted: #56665C;
-      --line: #DDE9E2;
-      --primary: #146C43;
-      --primary-ink: #FFFFFF;
-      --primary-soft: #E5F3EC;
-      --radius: 16px;
+      --ink: #1D231F;
+      --ink-sub: #5A625D;
+      --muted: #848B86;
+      --line: #E6E1D7;
+      --forest: #1A4D38;
+      --forest-soft: #EEF4F0;
+      --warm-soft: #F3EFE7;
+      --blush-soft: #F7EFEA;
+      --shadow: 0 6px 20px rgba(29, 35, 31, 0.045);
     }
 
     * { box-sizing: border-box; }
-    body {
+    html, body {
       margin: 0;
-      padding: 0 0 calc(40px + env(safe-area-inset-bottom));
+      padding: 0;
+      min-height: 100%;
+    }
+    body {
+      min-height: 100vh;
       background: var(--bg);
       color: var(--ink);
       font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
-      font-size: 15px;
-      line-height: 1.5;
       -webkit-font-smoothing: antialiased;
+      padding: calc(44px + env(safe-area-inset-top)) 20px calc(44px + env(safe-area-inset-bottom));
     }
 
     .wrap {
-      max-width: 520px;
+      max-width: 440px;
       margin: 0 auto;
-      padding: 28px 18px 0;
     }
 
-    /* Profile Header */
-    .profile {
+    /* Editorial Header */
+    .head {
       text-align: center;
-      margin-bottom: 24px;
+      margin-bottom: 30px;
     }
-    .avatar {
-      width: 64px;
-      height: 64px;
-      margin: 0 auto 12px;
-      border-radius: 50%;
-      background: var(--primary);
-      color: var(--primary-ink);
-      display: flex;
+    .badge {
+      display: inline-flex;
       align-items: center;
-      justify-content: center;
-      font-size: 24px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
-    .handle {
-      font-size: 13px;
+      gap: 6px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: var(--forest-soft);
+      color: var(--forest);
+      font-size: 12px;
       font-weight: 700;
-      color: var(--primary);
-      margin-bottom: 4px;
+      letter-spacing: -0.01em;
+      margin-bottom: 14px;
     }
     h1 {
-      font-size: 20px;
+      margin: 0 0 10px;
+      font-size: 24px;
       font-weight: 800;
-      margin: 0 0 6px;
-      letter-spacing: -0.02em;
+      line-height: 1.32;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      word-break: keep-all;
     }
-    .bio {
+    .sub {
       margin: 0;
-      font-size: 13.5px;
-      color: var(--ink-muted);
+      font-size: 14.5px;
+      font-weight: 400;
+      line-height: 1.6;
+      color: var(--ink-sub);
+      letter-spacing: -0.015em;
+      word-break: keep-all;
     }
 
-    /* Section label */
-    .sec-label {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--primary);
-      letter-spacing: 0.04em;
-      margin: 22px 0 10px;
-      padding-left: 2px;
-    }
-
-    /* Link Buttons */
-    .link-list {
+    /* Clean Rounded Card List */
+    .links {
       display: grid;
-      gap: 10px;
+      gap: 12px;
     }
-    .link-card {
+    .card-link {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 12px;
+      gap: 14px;
       background: var(--surface);
       border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 15px 16px;
+      border-radius: 22px;
+      padding: 14px 18px 14px 14px;
+      min-height: 78px;
       text-decoration: none;
       color: var(--ink);
-      transition: transform 0.12s ease, border-color 0.12s ease;
+      box-shadow: var(--shadow);
+      transition: transform 0.13s ease, border-color 0.13s ease, box-shadow 0.13s ease;
     }
-    .link-card:active { transform: scale(0.985); }
-    .link-card.featured {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: var(--primary-ink);
+    .card-link:active {
+      transform: scale(0.985);
+      box-shadow: 0 3px 10px rgba(29, 35, 31, 0.06);
     }
-    .link-card.featured .link-sub {
+
+    .card-link.primary {
+      background: var(--forest);
+      border-color: var(--forest);
+      color: #FFFFFF;
+      box-shadow: 0 10px 24px rgba(26, 77, 56, 0.18);
+    }
+    .card-link.primary .subline {
+      color: rgba(255, 255, 255, 0.8);
+    }
+    .card-link.primary .arrow {
       color: rgba(255, 255, 255, 0.85);
     }
-    .link-card.featured .arrow {
-      color: var(--primary-ink);
-    }
-    .link-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      min-width: 0;
-    }
-    .link-ico {
-      width: 38px;
-      height: 38px;
-      border-radius: 11px;
-      background: var(--primary-soft);
+
+    .icon-box {
+      width: 50px;
+      height: 50px;
+      border-radius: 16px;
+      flex-shrink: 0;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 18px;
-      flex-shrink: 0;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
     }
-    .link-card.featured .link-ico {
-      background: rgba(255, 255, 255, 0.18);
+    .icon-guide {
+      background: rgba(255, 255, 255, 0.15);
+      color: #FFFFFF;
+      font-size: 11px;
+      letter-spacing: 0.06em;
     }
-    .link-title {
-      font-size: 15px;
-      font-weight: 700;
-      line-height: 1.3;
+    .icon-chat {
+      background: var(--forest-soft);
+      color: var(--forest);
+      font-size: 12px;
     }
-    .link-sub {
-      font-size: 12.5px;
-      color: var(--ink-muted);
-      margin-top: 2px;
+    .icon-blog {
+      background: var(--warm-soft);
+      color: #5C4E3C;
+      font-size: 12px;
     }
-    .arrow {
-      font-size: 16px;
-      color: var(--ink-muted);
-      flex-shrink: 0;
+    .icon-shop {
+      background: var(--blush-soft);
+      color: #7B4A3E;
+      font-size: 11.5px;
     }
 
-    /* Product Cards */
-    .prod-list {
-      display: grid;
-      gap: 10px;
+    .text {
+      flex: 1;
+      min-width: 0;
     }
-    .prod-card {
+    .title {
+      font-size: 15.5px;
+      font-weight: 700;
+      line-height: 1.32;
+      letter-spacing: -0.02em;
+      word-break: keep-all;
+    }
+    .subline {
+      margin-top: 3px;
+      font-size: 13px;
+      font-weight: 400;
+      line-height: 1.35;
+      color: var(--ink-sub);
+      letter-spacing: -0.01em;
+    }
+    .arrow {
+      font-size: 18px;
+      color: var(--muted);
+      flex-shrink: 0;
+      line-height: 1;
+    }
+
+    /* Signup Strip */
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 24px 0 14px;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    .divider::before,
+    .divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--line);
+    }
+
+    .signup-box {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
+      padding: 15px 18px;
+      border-radius: 18px;
       background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 14px 16px;
+      border: 1.5px dashed #C7CFC9;
       text-decoration: none;
-      color: var(--ink);
+      color: var(--forest);
+      min-height: 54px;
+      transition: transform 0.12s ease, background 0.12s ease;
     }
-    .prod-card:active { transform: scale(0.985); }
-    .prod-info { min-width: 0; }
-    .prod-tag {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--primary);
-      background: var(--primary-soft);
-      padding: 2px 7px;
-      border-radius: 6px;
-      margin-bottom: 4px;
+    .signup-box:active {
+      transform: scale(0.985);
+      background: var(--forest-soft);
     }
-    .prod-name {
-      font-size: 14.5px;
-      font-weight: 700;
-    }
-    .prod-meta {
-      font-size: 12px;
-      color: var(--ink-muted);
-      margin-top: 2px;
-    }
-    .prod-price {
-      text-align: right;
-      flex-shrink: 0;
-    }
-    .price-now {
-      font-family: "JetBrains Mono", "Pretendard", monospace;
-      font-size: 14.5px;
-      font-weight: 800;
-      color: var(--primary);
-    }
-    .price-orig {
-      font-size: 11.5px;
-      color: var(--ink-muted);
-      text-decoration: line-through;
-    }
-
-    .more-btn {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-top: 10px;
-      padding: 13px 16px;
-      background: var(--surface-tint);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      color: var(--primary);
+    .signup-left {
       font-size: 14px;
       font-weight: 700;
-      text-decoration: none;
+      letter-spacing: -0.015em;
+    }
+    .signup-code {
+      font-family: "JetBrains Mono", "Pretendard", monospace;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--forest-soft);
+      color: var(--forest);
+      flex-shrink: 0;
     }
 
     footer {
-      margin-top: 26px;
+      margin-top: 28px;
       text-align: center;
       font-size: 11.5px;
-      color: var(--ink-muted);
-      line-height: 1.5;
+      color: var(--muted);
+      line-height: 1.55;
     }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <header class="profile">
-      <div class="avatar" style="font-size:18px;">유진쌤</div>
-      <div class="handle">@entas8971</div>
-      <h1>유진쌤의 비밀장부</h1>
-      <p class="bio">근무 중엔 폰 못 보는 직장인의 N잡 기록 🌿</p>
+    <header class="head">
+      <div class="badge">유진쌤의 비밀장부 · @entas8971</div>
+      <h1>하루 20분,<br />퇴근 후 쌓는 N잡 기록</h1>
+      <p class="sub">
+        본업 있으면서 파이업·스레드·블로그 같이 굴려요.<br />
+        직접 해 보고 남긴 정리만 모아 뒀어요.
+      </p>
     </header>
 
-    <div class="sec-label">파이업 알아보기 &amp; 시작하기</div>
-    <div class="link-list">
-      <a href="https://ytugo98-wq.github.io/pieup/guide.html" target="_blank" rel="noopener" class="link-card featured">
-        <div class="link-left">
-          <div class="link-ico">📘</div>
-          <div>
-            <div class="link-title">파이업 시작 가이드 (한눈에 보기)</div>
-            <div class="link-sub">4가지 장점 · 수익 구조 · 가입 3단계 정리</div>
-          </div>
+    <nav class="links" aria-label="유진쌤 링크 모음">
+      <a href="https://ytugo98-wq.github.io/pieup/guide.html" target="_blank" rel="noopener" class="card-link primary">
+        <div class="icon-box icon-guide" aria-hidden="true">01</div>
+        <div class="text">
+          <div class="title">파이업, 궁금하면 여기부터</div>
+          <div class="subline">수익 구조 · 4가지 장점 · 시작 3단계</div>
         </div>
-        <span class="arrow">→</span>
+        <span class="arrow" aria-hidden="true">→</span>
       </a>
 
-      <a href="https://pie-up.com/signup?ref=R6FNFCY4" target="_blank" rel="noopener" class="link-card">
-        <div class="link-left">
-          <div class="link-ico">✨</div>
-          <div>
-            <div class="link-title">1분 무료 회원가입 바로가기</div>
-            <div class="link-sub">추천 코드 R6FNFCY4 자동 입력</div>
-          </div>
+      <a href="https://open.kakao.com/o/sOiIDfVi" target="_blank" rel="noopener" class="card-link">
+        <div class="icon-box icon-chat" aria-hidden="true">02</div>
+        <div class="text">
+          <div class="title">유진쌤한테 편하게 물어보기</div>
+          <div class="subline">초기비용 · 진행 방식 1:1 오픈카톡</div>
         </div>
-        <span class="arrow">→</span>
+        <span class="arrow" aria-hidden="true">→</span>
       </a>
 
-      <a href="https://m.blog.naver.com/ytugo98/224481270040" target="_blank" rel="noopener" class="link-card">
-        <div class="link-left">
-          <div class="link-ico">📝</div>
-          <div>
-            <div class="link-title">네이버 블로그 · 유진쌤의 비밀장부</div>
-            <div class="link-sub">파이업 구조 · 등급표 상세 설명</div>
-          </div>
+      <a href="https://m.blog.naver.com/ytugo98/224481270040" target="_blank" rel="noopener" class="card-link">
+        <div class="icon-box icon-blog" aria-hidden="true">03</div>
+        <div class="text">
+          <div class="title">블로그에서 자세히 읽어보기</div>
+          <div class="subline">유진쌤의 비밀장부 · 등급표 상세 정리</div>
         </div>
-        <span class="arrow">→</span>
+        <span class="arrow" aria-hidden="true">→</span>
       </a>
 
-      <a href="https://open.kakao.com/o/sOiIDfVi" target="_blank" rel="noopener" class="link-card">
-        <div class="link-left">
-          <div class="link-ico">💬</div>
-          <div>
-            <div class="link-title">1:1 오픈채팅 문의하기</div>
-            <div class="link-sub">궁금한 점 편하게 남겨 주세요</div>
-          </div>
+      <a href="https://pie-up.com/?ref=R6FNFCY4" target="_blank" rel="noopener" class="card-link">
+        <div class="icon-box icon-shop" aria-hidden="true">04</div>
+        <div class="text">
+          <div class="title">직접 쓰는 룰루뷰 제품 보기</div>
+          <div class="subline">파이업 공식 몰 · 추천템 모아 보기</div>
         </div>
-        <span class="arrow">→</span>
+        <span class="arrow" aria-hidden="true">→</span>
       </a>
-    </div>
+    </nav>
 
-    <div class="sec-label">룰루뷰(LULUBEU) 추천템 · 50% OFF</div>
-    <div class="prod-list">
-      <a href="https://pie-up.com/p/nkcell-reborn-cream?ref=R6FNFCY4" target="_blank" rel="noopener" class="prod-card">
-        <div class="prod-info">
-          <span class="prod-tag">BEST · 리뷰 216</span>
-          <div class="prod-name">엔케이셀 리본 크림</div>
-          <div class="prod-meta">시어버터·식물성 오일 고영양 리프팅 크림</div>
-        </div>
-        <div class="prod-price">
-          <div class="price-now">100,000원</div>
-          <div class="price-orig">200,000원</div>
-        </div>
-      </a>
+    <div class="divider">이미 마음 정하셨다면</div>
 
-      <a href="https://pie-up.com/p/peeling-gel?ref=R6FNFCY4" target="_blank" rel="noopener" class="prod-card">
-        <div class="prod-info">
-          <span class="prod-tag">각질 케어 · ★5.0</span>
-          <div class="prod-name">엔케이셀 엑티브 케어 필링젤</div>
-          <div class="prod-meta">자극 없이 매끄럽게, 고마쥬 타입 필링 젤</div>
-        </div>
-        <div class="prod-price">
-          <div class="price-now">48,000원</div>
-          <div class="price-orig">96,000원</div>
-        </div>
-      </a>
-
-      <a href="https://pie-up.com/p/nkcell-serum?ref=R6FNFCY4" target="_blank" rel="noopener" class="prod-card">
-        <div class="prod-info">
-          <span class="prod-tag">탄력 세럼 · ★4.78</span>
-          <div class="prod-name">엔케이셀 스킨 트렌스포밍 세럼</div>
-          <div class="prod-meta">피부에 부드럽게 밀착되는 탄력 케어</div>
-        </div>
-        <div class="prod-price">
-          <div class="price-now">68,000원</div>
-          <div class="price-orig">136,000원</div>
-        </div>
-      </a>
-
-      <a href="https://pie-up.com/p/uv-tone-up-sun?ref=R6FNFCY4" target="_blank" rel="noopener" class="prod-card">
-        <div class="prod-info">
-          <span class="prod-tag">3중 기능성 · ★5.0</span>
-          <div class="prod-name">엔케이 유브이 엑티브 톤업 선크림</div>
-          <div class="prod-meta">미백·주름개선·자외선차단 가벼운 로션 타입</div>
-        </div>
-        <div class="prod-price">
-          <div class="price-now">52,000원</div>
-          <div class="price-orig">104,000원</div>
-        </div>
-      </a>
-    </div>
-
-    <a href="https://pie-up.com/?ref=R6FNFCY4" target="_blank" rel="noopener" class="more-btn">
-      전체 제품 14종 더 보러 가기 (파이업 공식 몰) →
+    <a href="https://pie-up.com/signup?ref=R6FNFCY4" target="_blank" rel="noopener" class="signup-box">
+      <span class="signup-left">1분 무료 회원가입 바로가기</span>
+      <span class="signup-code">코드 R6FNFCY4</span>
     </a>
 
     <footer>
       50,000원 이상 무료배송 · 오후 2시 이전 주문 시 당일 발송<br />
-      판매·결제·배송·환불은 파이업 공식 몰(㈜제이비엠파트너스)이 직접 처리합니다.
+      판매·결제·배송·환불은 파이업 공식 몰(㈜제이비엠파트너스)이 처리합니다.
     </footer>
   </div>
 </body>
