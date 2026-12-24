@@ -3,36 +3,58 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>파이업 시작 가이드 · 유진</title>
+  <title>모집 0명인데 459,418원 · 실제 캡처로 보는 파이업 안내서</title>
+  <meta name="description" content="10/15 시작 · 12/25 기준 실계좌 그대로 공개해요. 근무 중엔 핸드폰도 못 보지만 매일 장려금이 쌓이고 있어요. 지인 강매 0 · 얼굴 노출 0 · 재고 부담 0. 초기비용 365,000원 구조와 시작 3단계를 실제 캡처로 정리했어요." />
+  <link rel="canonical" href="https://ytugo98-wq.github.io/pieup/guide.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="유진쌤의 비밀장부 · 파이업" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:url" content="https://ytugo98-wq.github.io/pieup/guide.html" />
+  <meta property="og:title" content="모집 0명인데 459,418원 · 실제 캡처로 보는 파이업 안내서" />
+  <meta property="og:description" content="10/15 시작 · 12/25 기준 실계좌 그대로 공개해요. 지인 강매 0 · 얼굴 노출 0 · 재고 부담 0. 초기비용 365,000원 구조와 시작 3단계를 실제 캡처로 정리했어요." />
+  <meta property="og:image" content="https://ytugo98-wq.github.io/pieup/assets/proof-my-earnings.jpg" />
+  <meta property="og:image:width" content="936" />
+  <meta property="og:image:height" content="1338" />
+  <meta property="og:image:alt" content="모집 0명·추천 0원인데 총 수익 459,418원이 찍힌 실제 파이업 계정 캡처" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="모집 0명인데 459,418원 · 실제 캡처로 보는 파이업 안내서" />
+  <meta name="twitter:description" content="10/15 시작 · 12/25 기준 실계좌 그대로 공개. 초기비용 365,000원 구조와 시작 3단계를 실제 캡처로 정리했어요." />
+  <meta name="twitter:image" content="https://ytugo98-wq.github.io/pieup/assets/proof-my-earnings.jpg" />
   <style>
     :root {
-      --bg: #F6FBF8;
+      --bg: #FAF8F4;
       --surface: #FFFFFF;
-      --surface-tint: #ECF6F0;
-      --ink: #131B16;
-      --ink-muted: #56665C;
-      --line: #DDE9E2;
-      --primary: #146C43;
-      --primary-hover: #0F5836;
+      --surface-tint: #F3EFE7;
+      --ink: #1D231F;
+      --ink-muted: #5A625D;
+      --line: #E6E1D7;
+      --primary: #1A4D38;
+      --primary-hover: #133A2A;
       --primary-ink: #FFFFFF;
-      --primary-soft: #E5F3EC;
-      --warn-bg: #EDF6F1;
-      --warn-ink: #146C43;
-      --radius: 16px;
+      --primary-soft: #EEF4F0;
+      --blush-soft: #F7EFEA;
+      --blush-line: #EADCD4;
+      --blush-ink: #7B4A3E;
+      --warm-ink: #5C4E3C;
+      --radius: 18px;
+      --shadow: 0 6px 20px rgba(29, 35, 31, 0.045);
     }
 
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      padding: 0 0 calc(92px + env(safe-area-inset-bottom));
+      padding: 0 0 calc(86px + env(safe-area-inset-bottom));
       background: var(--bg);
       color: var(--ink);
       font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
       font-size: 15px;
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
     }
+    button { font-family: inherit; }
 
     .wrap {
       max-width: 640px;
@@ -42,7 +64,7 @@
 
     /* Hero */
     .hero {
-      padding: 36px 0 28px;
+      padding: 34px 0 26px;
     }
     .badge {
       display: inline-flex;
@@ -52,14 +74,15 @@
       color: var(--primary);
       font-size: 12px;
       font-weight: 700;
-      padding: 5px 12px;
+      letter-spacing: -0.01em;
+      padding: 6px 13px;
       border-radius: 999px;
       margin-bottom: 14px;
     }
     h1 {
-      font-size: clamp(25px, 6vw, 32px);
-      line-height: 1.28;
-      letter-spacing: -0.025em;
+      font-size: clamp(27px, 7.4vw, 37px);
+      line-height: 1.24;
+      letter-spacing: -0.03em;
       margin: 0 0 12px;
       font-weight: 800;
     }
@@ -70,16 +93,26 @@
     .hero-sub {
       color: var(--ink-muted);
       font-size: 14.5px;
-      margin: 0 0 18px;
+      line-height: 1.62;
+      letter-spacing: -0.01em;
+      margin: 0 0 16px;
     }
     .check-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px 14px;
-      font-size: 13px;
-      font-weight: 600;
+      gap: 7px;
+      margin-bottom: 16px;
+    }
+    .check-row span {
+      display: inline-flex;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 12.5px;
+      font-weight: 700;
       color: var(--ink);
-      margin-bottom: 22px;
     }
     .check-row span::before {
       content: "✓";
@@ -101,13 +134,16 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      padding: 14px 18px;
-      border-radius: 12px;
+      min-height: 48px;
+      padding: 13px 16px;
+      border-radius: 13px;
       font-size: 15px;
       font-weight: 700;
+      letter-spacing: -0.01em;
       text-decoration: none;
       border: none;
       cursor: pointer;
+      text-align: center;
       transition: transform 0.12s ease, background 0.12s ease;
     }
     .btn:active { transform: scale(0.985); }
@@ -116,6 +152,7 @@
       color: var(--primary-ink);
       flex: 1.3;
     }
+    .btn-primary:hover { background: var(--primary-hover); }
     .btn-ghost {
       background: var(--surface);
       color: var(--ink);
@@ -125,7 +162,7 @@
 
     /* Section */
     section {
-      padding: 28px 0;
+      padding: 30px 0;
       border-top: 1px solid var(--line);
     }
     .kicker {
@@ -138,16 +175,285 @@
       margin-bottom: 6px;
     }
     h2 {
-      font-size: 20px;
-      line-height: 1.35;
-      letter-spacing: -0.02em;
+      font-size: 21px;
+      line-height: 1.34;
+      letter-spacing: -0.025em;
       margin: 0 0 6px;
       font-weight: 800;
     }
     .sub {
       color: var(--ink-muted);
       font-size: 13.5px;
-      margin: 0 0 18px;
+      line-height: 1.58;
+      margin: 0 0 16px;
+    }
+
+    /* Proof images */
+    .shot-btn {
+      position: relative;
+      display: block;
+      width: 100%;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--surface-tint);
+      cursor: zoom-in;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .shot-btn img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .zoom-chip {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      background: rgba(29, 35, 31, 0.78);
+      color: #FFFFFF;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      pointer-events: none;
+    }
+    .zoom-chip::before { content: "⤢ "; }
+
+    .hero-proof {
+      margin: 0 0 16px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 10px 10px 14px;
+      box-shadow: var(--shadow);
+    }
+    .hero-proof-cap {
+      padding: 12px 6px 0;
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--ink-muted);
+    }
+    .hero-proof-cap strong {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+
+    .gallery {
+      display: grid;
+      gap: 14px;
+    }
+    .shot {
+      margin: 0;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 11px 11px 14px;
+      box-shadow: var(--shadow);
+    }
+    .shot figcaption {
+      padding: 12px 5px 0;
+      font-size: 13.5px;
+      line-height: 1.56;
+      color: var(--ink-muted);
+      letter-spacing: -0.01em;
+    }
+    .shot figcaption strong { color: var(--ink); font-weight: 800; }
+    .shot-no {
+      display: inline-block;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-soft);
+      border-radius: 6px;
+      padding: 1px 6px;
+      margin-right: 5px;
+      vertical-align: 1px;
+    }
+    .shot-meta {
+      display: block;
+      margin-top: 5px;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+    .caution-note {
+      margin-top: 10px;
+      background: var(--blush-soft);
+      border: 1px solid var(--blush-line);
+      color: var(--blush-ink);
+      border-radius: 11px;
+      padding: 9px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+    .caution-note::before { content: "※ "; font-weight: 800; }
+
+    .shot-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .shot-tab {
+      flex: 1 1 auto;
+      min-height: 44px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--ink-muted);
+      padding: 8px 9px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      cursor: pointer;
+      transition: background 0.12s ease, color 0.12s ease;
+    }
+    .shot-tab.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-ink);
+    }
+
+    /* Cost hero */
+    .cost-hero {
+      background: var(--primary);
+      color: #FFFFFF;
+      border-radius: 22px;
+      padding: 20px 18px 16px;
+      margin-bottom: 18px;
+      box-shadow: 0 10px 24px rgba(26, 77, 56, 0.18);
+    }
+    .cost-label {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: rgba(255, 255, 255, 0.78);
+      margin-bottom: 2px;
+    }
+    .cost-amount {
+      font-size: 40px;
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      line-height: 1.15;
+    }
+    .cost-amount span {
+      font-size: 20px;
+      font-weight: 700;
+      margin-left: 2px;
+    }
+    .cost-note {
+      margin: 4px 0 14px;
+      font-size: 14px;
+      line-height: 1.5;
+      color: rgba(255, 255, 255, 0.92);
+    }
+    .cost-note strong { color: #FFFFFF; font-weight: 800; }
+    .cost-list {
+      list-style: none;
+      margin: 0 0 12px;
+      padding: 0;
+      display: grid;
+      gap: 7px;
+    }
+    .cost-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 13.5px;
+      font-weight: 600;
+      line-height: 1.45;
+    }
+    .cost-list li b {
+      flex-shrink: 0;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.72);
+      padding-top: 2px;
+    }
+    .cost-zero {
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.88);
+      border-top: 1px dashed rgba(255, 255, 255, 0.28);
+      padding-top: 11px;
+      line-height: 1.5;
+    }
+
+    /* Compare */
+    .sub-h {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin: 0 0 10px;
+    }
+    .cmp {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .cmp-row {
+      padding: 13px 13px 13px;
+      border-top: 1px solid var(--line);
+    }
+    .cmp-row:first-child { border-top: 0; }
+    .cmp-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+    .cmp-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .cmp-old,
+    .cmp-new {
+      font-size: 12.5px;
+      line-height: 1.48;
+      border-radius: 11px;
+      padding: 9px 10px;
+    }
+    .cmp-old {
+      background: var(--surface-tint);
+      color: var(--ink-muted);
+    }
+    .cmp-new {
+      background: var(--primary-soft);
+      color: var(--ink);
+      font-weight: 700;
+    }
+    .cmp-old::before,
+    .cmp-new::before {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      margin-bottom: 3px;
+    }
+    .cmp-old::before { content: "다단계"; color: #9A9488; }
+    .cmp-new::before { content: "파이업"; color: var(--primary); }
+    .cmp-new small {
+      display: block;
+      margin-top: 4px;
+      font-size: 11.5px;
+      font-weight: 500;
+      line-height: 1.45;
+      color: var(--ink-muted);
     }
 
     /* 4 Advantages */
@@ -164,6 +470,7 @@
       border: 1px solid var(--line);
       border-radius: var(--radius);
       padding: 16px;
+      box-shadow: var(--shadow);
     }
     .tag-num {
       font-family: "JetBrains Mono", monospace;
@@ -180,12 +487,13 @@
       font-size: 15.5px;
       margin: 0 0 5px;
       font-weight: 700;
+      letter-spacing: -0.02em;
     }
     .card p {
       margin: 0;
       font-size: 13.5px;
       color: var(--ink-muted);
-      line-height: 1.5;
+      line-height: 1.52;
     }
 
     /* Revenue */
@@ -194,6 +502,7 @@
       border: 1px solid var(--line);
       border-radius: var(--radius);
       overflow: hidden;
+      box-shadow: var(--shadow);
     }
     .rev-row {
       display: flex;
@@ -204,8 +513,8 @@
       border-bottom: 1px solid var(--line);
     }
     .rev-row:last-child { border-bottom: none; }
-    .rev-name { font-size: 14.5px; font-weight: 700; }
-    .rev-desc { font-size: 12.5px; color: var(--ink-muted); margin-top: 2px; }
+    .rev-name { font-size: 14.5px; font-weight: 700; letter-spacing: -0.01em; }
+    .rev-desc { font-size: 12.5px; color: var(--ink-muted); margin-top: 2px; line-height: 1.42; }
     .rev-val {
       font-family: "JetBrains Mono", "Pretendard", monospace;
       font-size: 13.5px;
@@ -215,6 +524,7 @@
       padding: 5px 10px;
       border-radius: 999px;
       white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .flow-strip {
@@ -231,6 +541,7 @@
       border-radius: 12px;
       padding: 11px 12px;
       font-size: 12.5px;
+      line-height: 1.4;
       color: var(--ink-muted);
     }
     .flow-item strong {
@@ -240,39 +551,6 @@
       margin-bottom: 2px;
     }
 
-    /* Tabs */
-    .tabs {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-      margin-bottom: 10px;
-    }
-    .tab-btn {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      color: var(--ink-muted);
-      padding: 7px 13px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .tab-btn.active {
-      background: var(--primary);
-      color: var(--primary-ink);
-      border-color: var(--primary);
-    }
-    .tab-box {
-      display: none;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 16px;
-    }
-    .tab-box.active { display: block; }
-    .tab-box h3 { margin: 0 0 6px; font-size: 15.5px; }
-    .tab-box p { margin: 0; font-size: 13.5px; color: var(--ink-muted); }
-
     /* Steps */
     .step {
       background: var(--surface);
@@ -280,6 +558,7 @@
       border-radius: var(--radius);
       padding: 18px;
       margin-bottom: 10px;
+      box-shadow: var(--shadow);
     }
     .step-top {
       display: flex;
@@ -305,8 +584,8 @@
       cursor: pointer;
     }
     .step-done input { width: 15px; height: 15px; accent-color: var(--primary); }
-    .step h3 { margin: 0 0 6px; font-size: 16px; }
-    .step p { margin: 0 0 12px; font-size: 13.5px; color: var(--ink-muted); }
+    .step h3 { margin: 0 0 6px; font-size: 16px; letter-spacing: -0.02em; }
+    .step p { margin: 0 0 12px; font-size: 13.5px; color: var(--ink-muted); line-height: 1.55; }
 
     .code-bar {
       display: flex;
@@ -314,7 +593,7 @@
       align-items: center;
       background: var(--surface-tint);
       border: 1px solid var(--line);
-      border-radius: 10px;
+      border-radius: 11px;
       padding: 10px 12px;
       margin-bottom: 12px;
     }
@@ -327,36 +606,46 @@
       -webkit-user-select: all;
     }
     .tip-box {
-      background: var(--warn-bg);
-      color: var(--warn-ink);
-      border-radius: 10px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-radius: 11px;
       padding: 10px 12px;
       font-size: 12.5px;
       font-weight: 600;
+      line-height: 1.5;
+    }
+    .tip-warn {
+      background: var(--blush-soft);
+      border: 1px solid var(--blush-line);
+      color: var(--blush-ink);
     }
 
     /* Accordion */
     details {
       background: var(--surface);
       border: 1px solid var(--line);
-      border-radius: 12px;
+      border-radius: 13px;
       padding: 13px 15px;
       margin-bottom: 8px;
     }
     summary {
       font-weight: 700;
       font-size: 14px;
+      letter-spacing: -0.01em;
       cursor: pointer;
       list-style: none;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 10px;
     }
+    summary::-webkit-details-marker { display: none; }
     summary::after {
       content: "+";
       font-family: "JetBrains Mono", monospace;
       font-size: 16px;
       color: var(--primary);
+      flex-shrink: 0;
     }
     details[open] summary::after { content: "−"; }
     details .ans {
@@ -364,6 +653,7 @@
       padding-top: 10px;
       border-top: 1px solid var(--line);
       font-size: 13.5px;
+      line-height: 1.56;
       color: var(--ink-muted);
     }
     .pack-table {
@@ -375,11 +665,13 @@
       padding: 7px 4px;
       border-bottom: 1px solid var(--line);
       vertical-align: top;
+      line-height: 1.45;
     }
+    .pack-table tr:last-child td { border-bottom: none; }
     .pack-table td:first-child {
       font-weight: 700;
       color: var(--ink);
-      width: 35%;
+      width: 37%;
     }
 
     footer {
@@ -387,23 +679,99 @@
       border-top: 1px solid var(--line);
       font-size: 12px;
       color: var(--ink-muted);
-      line-height: 1.55;
+      line-height: 1.6;
     }
+    footer strong { color: var(--ink); }
 
     /* Sticky Bottom */
     .sticky {
       position: fixed;
       left: 0; right: 0; bottom: 0;
-      background: var(--surface);
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       border-top: 1px solid var(--line);
-      padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+      padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
       z-index: 20;
     }
     .sticky-in {
       max-width: 640px;
       margin: 0 auto;
       display: flex;
-      gap: 8px;
+      gap: 7px;
+    }
+    .sticky .btn {
+      min-height: 44px;
+      padding: 10px 10px;
+      border-radius: 12px;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+    .sticky .btn-primary { font-size: 13.5px; }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(14, 19, 16, 0.95);
+      display: none;
+    }
+    .lightbox.open { display: block; }
+    .lb-close {
+      position: absolute;
+      top: calc(10px + env(safe-area-inset-top));
+      right: 12px;
+      z-index: 3;
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(0, 0, 0, 0.45);
+      color: #FFFFFF;
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .lb-body {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 58px 12px 46px;
+      overflow: hidden;
+    }
+    .lb-body img {
+      max-width: 100%;
+      max-height: 100%;
+      border-radius: 10px;
+      box-shadow: 0 12px 44px rgba(0, 0, 0, 0.55);
+      cursor: zoom-in;
+    }
+    .lb-body.zoomed {
+      display: block;
+      overflow: auto;
+      padding: 58px 0 46px;
+      -webkit-overflow-scrolling: touch;
+    }
+    .lb-body.zoomed img {
+      max-width: none;
+      max-height: none;
+      width: min(200vw, 1180px);
+      margin: 0 auto;
+      display: block;
+      border-radius: 0;
+      cursor: zoom-out;
+    }
+    .lb-hint {
+      position: absolute;
+      left: 0; right: 0;
+      bottom: calc(12px + env(safe-area-inset-bottom));
+      text-align: center;
+      font-size: 11.5px;
+      color: rgba(255, 255, 255, 0.72);
+      pointer-events: none;
     }
   </style>
 </head>
@@ -411,24 +779,178 @@
   <div class="wrap">
     <!-- Hero -->
     <header class="hero">
-      <div class="badge">하루 20분 · 직장인 파이업 안내서</div>
-      <h1>짧은 시간으로 시작하는 <em>파이업</em>,<br />가입부터 수익까지 한눈에</h1>
+      <div class="badge">10/15 시작 · 12/25 기준 · 유진</div>
+      <h1>모집 0명인데 <em>459,418원</em> 찍혔어요</h1>
       <p class="hero-sub">
-        근무 중엔 핸드폰도 못 보는 제가 직접 해 보고 핵심만 정리했어요.<br />
-        가입은 1분 무료, 크리에이터 승인 날부터 매일 장려금이 쌓입니다.
+        10/15 시작 · 12/25 기준 실계좌 그대로 공개해요.<br />
+        근무 중엔 핸드폰도 못 보지만 매일 장려금이 쌓이고 있어요.
       </p>
       <div class="check-row">
-        <span>지인 강매 없음</span>
-        <span>얼굴 노출 없음</span>
-        <span>재고 부담 없음</span>
+        <span>지인 강매 0</span>
+        <span>얼굴 노출 0</span>
+        <span>재고 부담 0</span>
       </div>
+
+      <!-- 히어로 바로 아래: 실계좌 캡처 -->
+      <figure class="hero-proof">
+        <button type="button" class="shot-btn" id="heroProofBtn"
+          data-lightbox="assets/proof-my-earnings.jpg"
+          data-alt="내 적립 현황 화면 — 총 수익 459,418원, 확정 대기 수익 44,069원, 확정된 수익 415,349원, 출금·전환 가능액 189,349원, 오늘 적용 등급 베이직 장려금(인정 실적 0.6세트, 소개 0세트)"
+          aria-label="내 적립 현황 캡처 크게 보기">
+          <img src="assets/proof-my-earnings.jpg" width="936" height="1338"
+            alt="내 적립 현황 화면. 총 수익 459,418원(추천 0원 + 등급 장려금 419,418원), 확정 대기 수익 44,069원, 확정된 수익 415,349원, 출금·전환 가능액 189,349원, 오늘 적용 등급 베이직 장려금 · 인정 실적 0.6세트 · 소개 0세트" />
+          <span class="zoom-chip">크게 보기</span>
+        </button>
+        <figcaption class="hero-proof-cap">
+          <strong>추천 0원 · 등급·기여 장려금만으로 459,418원</strong>
+          2026. 12. 25. 00:42 실제 계정 캡처 · 확정 415,349원 · 확정 대기 44,069원 · 출금·전환 가능 189,349원 · 베이직 장려금(인정 실적 0.6세트 · 소개 0세트)
+        </figcaption>
+      </figure>
+
       <div class="cta-stack">
-        <a href="https://pie-up.com/signup?ref=R6FNFCY4" target="_blank" rel="noopener" class="btn btn-primary">
-          1분 무료 회원가입 하기 →
-        </a>
-        <a href="#steps" class="btn btn-ghost">시작 3단계 보기</a>
+        <a href="https://open.kakao.com/o/sOiIDfVi" target="_blank" rel="noopener" class="btn btn-primary">카톡 편하게 물어보기</a>
+        <a href="#proof" class="btn btn-ghost">캡처 먼저 보기</a>
       </div>
     </header>
+
+    <!-- 말보다 캡처 -->
+    <section id="proof">
+      <div class="kicker">PROOF · 말보다 캡처</div>
+      <h2>말보다 캡처</h2>
+      <p class="sub">2026.12.25 기준 · 직접 찍은 화면만 모았어요. 사진을 누르면 크게 볼 수 있어요.</p>
+
+      <div class="gallery">
+        <!-- ① 내 계정 실계좌 -->
+        <figure class="shot">
+          <button type="button" class="shot-btn"
+            data-lightbox="assets/proof-my-earnings.jpg"
+            data-alt="내 적립 현황 — 총 수익 459,418원, 확정 415,349원, 확정 대기 44,069원, 출금·전환 가능액 189,349원, 베이직 장려금 · 인정 실적 0.6세트"
+            aria-label="내 계정 실계좌 캡처 크게 보기">
+            <img src="assets/proof-my-earnings.jpg" width="936" height="1338" loading="lazy"
+              alt="내 적립 현황 — 총 수익 459,418원, 확정된 수익 415,349원, 확정 대기 수익 44,069원, 출금·전환 가능액 189,349원, 베이직 장려금 · 인정 실적 0.6세트" />
+            <span class="zoom-chip">크게 보기</span>
+          </button>
+          <figcaption>
+            <span class="shot-no">01</span><strong>내 계정 실계좌 — 모집 0명, 추천 0원</strong><br />
+            등급·기여 장려금만으로 <strong>459,418원</strong>이 쌓였어요.
+            <span class="shot-meta">확정 415,349원 · 확정 대기 44,069원 · 출금·전환 가능 189,349원 · 오늘 적용 등급 베이직 장려금(인정 실적 0.6세트 · 소개 0세트)</span>
+          </figcaption>
+        </figure>
+
+        <!-- ② 프로마스터즈 사례 -->
+        <figure class="shot">
+          <button type="button" class="shot-btn"
+            data-lightbox="assets/proof-promasters-1224.jpg"
+            data-alt="파이업 내 실적 표 — 12-24 내 적립 3,196,699원, 전체 합계 33,127,388원"
+            aria-label="프로마스터즈 12월 24일 실적 캡처 크게 보기">
+            <img src="assets/proof-promasters-1224.jpg" width="945" height="1365" loading="lazy"
+              alt="파이업 내 실적 표. 12-24 내 적립 3,196,699원, 전체 합계 33,127,388원" />
+            <span class="zoom-chip">크게 보기</span>
+          </button>
+          <figcaption>
+            <span class="shot-no">02</span><strong>최상위 등급 프로마스터즈의 12/24 하루</strong><br />
+            하루 <strong>3,196,699원</strong> · 누적 <strong>33,127,388원</strong>
+            <span class="shot-meta">10/07 시작 계정의 12/24(목) 매출입니다.</span>
+          </figcaption>
+          <div class="caution-note">타인 상위 등급 사례 · 개인별 수익 상이, 금액 보장 아님</div>
+        </figure>
+
+        <!-- ③ 12/24 하루 3명 동시 프로마스터즈 등업 -->
+        <figure class="shot">
+          <div class="shot-tabs" role="tablist" aria-label="12월 24일 프로마스터즈 등업 축하 카드 3장">
+            <button type="button" class="shot-tab active" role="tab" aria-selected="true"
+              data-src="assets/proof-pro-master-kim.jpg"
+              data-alt="kim*** 님 프로마스터즈 보너스 공식 축하 카드 — 인정 실적 1,001세트 달성 · 2026년 12월 24일">kim*** 1,001세트</button>
+            <button type="button" class="shot-tab" role="tab" aria-selected="false"
+              data-src="assets/proof-pro-master-hj8.jpg"
+              data-alt="hj8*** 님 프로마스터즈 보너스 공식 축하 카드 — 인정 실적 1,046세트 달성 · 2026년 12월 24일">hj8*** 1,046세트</button>
+            <button type="button" class="shot-tab" role="tab" aria-selected="false"
+              data-src="assets/proof-pro-master-tls.jpg"
+              data-alt="tls*** 님 프로마스터즈 보너스 공식 축하 카드 — 인정 실적 1,020세트 달성 · 2026년 12월 24일">tls*** 1,020세트</button>
+          </div>
+          <button type="button" class="shot-btn" id="proCardBtn"
+            data-lightbox="assets/proof-pro-master-kim.jpg"
+            data-alt="kim*** 님 프로마스터즈 보너스 공식 축하 카드 — 인정 실적 1,001세트 달성 · 2026년 12월 24일"
+            aria-label="프로마스터즈 등업 축하 카드 크게 보기">
+            <img src="assets/proof-pro-master-kim.jpg" id="proCardImg" width="800" height="800" loading="lazy"
+              alt="kim*** 님 프로마스터즈 보너스 공식 축하 카드 — 인정 실적 1,001세트 달성 · 2026년 12월 24일" />
+            <span class="zoom-chip">크게 보기</span>
+          </button>
+          <figcaption>
+            <span class="shot-no">03</span><strong>12/24 하루 만에 3명 동시 프로마스터즈 등업</strong><br />
+            회사 공식 축하 카드 3장 — <strong>kim***</strong> 1,001세트 · <strong>hj8***</strong> 1,046세트 · <strong>tls***</strong> 1,020세트
+            <span class="shot-meta">위 탭을 눌러 3장을 차례로 볼 수 있어요. 카드 속 이름은 회사가 가린 상태 그대로입니다.</span>
+          </figcaption>
+        </figure>
+
+        <!-- ④ 오늘 함께 받는 인원 -->
+        <figure class="shot">
+          <button type="button" class="shot-btn"
+            data-lightbox="assets/proof-grades-today.jpg"
+            data-alt="크리에이터 등급별 오늘 함께 받는 인원 표 — 베이직 장려금 602명, 스타터 317명, 아마추어 220명, 라이징 119명, 세미 프로 91명, 프로 45명, 세미마스터즈 16명, 마스터즈 9명, 프로마스터즈 4명, 프레지덴셜 -, 퀸 -"
+            aria-label="등급별 오늘 함께 받는 인원 표 크게 보기">
+            <img src="assets/proof-grades-today.jpg" width="896" height="1405" loading="lazy"
+              alt="크리에이터 등급별 오늘 함께 받는 인원 표. 베이직 장려금 602명, 스타터 보너스 317명, 아마추어 보너스 220명, 라이징 보너스 119명, 세미 프로 보너스 91명, 프로 보너스 45명, 세미마스터즈 보너스 16명, 마스터즈 보너스 9명, 프로마스터즈 보너스 4명, 프레지덴셜 보너스 -, 퀸 보너스 -" />
+            <span class="zoom-chip">크게 보기</span>
+          </button>
+          <figcaption>
+            <span class="shot-no">04</span><strong>오늘 등급별로 함께 받는 인원</strong><br />
+            베이직 602명 · 프로마스터즈 4명 · 프레지덴셜·퀸은 아직 빈자리
+            <span class="shot-meta">2026.12.25 12:43 크리에이터 화면 캡처.</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 초기비용 & 다단계 비교 -->
+    <section id="cost">
+      <div class="kicker">COST &amp; STRUCTURE</div>
+      <h2>초기비용 365,000원, 가입비가 아니에요</h2>
+      <p class="sub">1인 1회 · 직접 쓰는 룰루뷰 화장품 세트 + AI 프로그램 2종 + 1,000P를 받는 구매예요.</p>
+
+      <div class="cost-hero">
+        <span class="cost-label">초기비용 · 1인 1회</span>
+        <div class="cost-amount">365,000<span>원</span></div>
+        <p class="cost-note"><strong>가입비가 아니라</strong> 내가 직접 쓰는 화장품 세트와 AI 프로그램 2종, 1,000P를 받는 한 번의 구매예요.</p>
+        <ul class="cost-list">
+          <li><b>01</b><span>룰루뷰 화장품 세트 — 8종 중 내 피부에 맞는 1세트</span></li>
+          <li><b>02</b><span>AI 프로그램 2종 — 영상 촬영 가이드 · 홍보글 자동 작성</span></li>
+          <li><b>03</b><span>1,000P</span></li>
+        </ul>
+        <div class="cost-zero">회원가입 무료 · 가입비 0원 · 교육비 0원 · 유지비 0원 · 의무구매 없음</div>
+      </div>
+
+      <h3 class="sub-h">다단계와 확실히 다른 3가지</h3>
+      <div class="cmp">
+        <div class="cmp-row">
+          <div class="cmp-title">① 실적은 내가 직접 소개한 1단계만</div>
+          <div class="cmp-cols">
+            <div class="cmp-old">A → B → C 하위 단계까지 합산</div>
+            <div class="cmp-new">내가 직접 소개한 1단계만 인정
+              <small>A→B→C 집계 기능 자체가 없어요. 직접 소개한 분의 구매는 첫 결제 후 180일까지 인정되고, 180일이 지나도 쌓인 실적은 그대로 남아요.</small>
+            </div>
+          </div>
+        </div>
+        <div class="cmp-row">
+          <div class="cmp-title">② 가입비·의무구매·할당량 없음</div>
+          <div class="cmp-cols">
+            <div class="cmp-old">매달 구매·실적 유지 조건</div>
+            <div class="cmp-new">의무구매·할당량 없음
+              <small>세트는 계정당 1회만. 한 번 오른 등급은 내려가지 않아요.</small>
+            </div>
+          </div>
+        </div>
+        <div class="cmp-row">
+          <div class="cmp-title">③ 결제·배송·CS는 회사가 직접</div>
+          <div class="cmp-cols">
+            <div class="cmp-old">개인이 재고를 쌓고 택배 처리</div>
+            <div class="cmp-new">㈜제이비엠파트너스가 직접 처리
+              <small>결제·배송·환불까지 회사가 전부 처리해요. 개인 재고·택배 없음.</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <!-- 4대 장점 -->
     <section id="why">
@@ -499,31 +1021,7 @@
         <div class="flow-item"><strong>1. 매일 적립</strong>승인일 매출부터 표시</div>
         <div class="flow-item"><strong>2. 7일 뒤 확정</strong>8일차 0시 금액 고정</div>
         <div class="flow-item"><strong>3. 출금 신청</strong>월~일 1만 원 단위</div>
-        <div class="flow-item"><strong>4. 금요일 입금</strong>3.3% 공제 후 입금</div>
-      </div>
-    </section>
-
-    <!-- 다단계 오해 풀기 -->
-    <section id="structure">
-      <div class="kicker">NOT MLM</div>
-      <h2>다단계와 확실히 다른 3가지</h2>
-      <p class="sub">가장 많이 물어보시는 부분만 짚어 드립니다.</p>
-      <div class="tabs">
-        <button class="tab-btn active" data-tab="t1">2차 실적 없음</button>
-        <button class="tab-btn" data-tab="t2">유지비 0원</button>
-        <button class="tab-btn" data-tab="t3">회사 직접 처리</button>
-      </div>
-      <div id="t1" class="tab-box active">
-        <h3>내가 직접 소개한 1단계만 인정돼요</h3>
-        <p>내가 소개한 A님이 다른 분 B님을 소개해도 B님은 내 실적에 들어가지 않습니다. 전산에 하위 단계를 집계하는 기능 자체가 없습니다.</p>
-      </div>
-      <div id="t2" class="tab-box">
-        <h3>가입비도, 매달 의무 구매도 없어요</h3>
-        <p>회원가입은 무료이고, 크리에이터 세트(365,000원)도 시작할 때 계정당 1회만 선택합니다. 매달 채워야 할 할당량이 없습니다.</p>
-      </div>
-      <div id="t3" class="tab-box">
-        <h3>결제·배송·환불은 회사가 직접 해요</h3>
-        <p>개인이 재고를 쌓고 택배를 보내는 구조가 아니라, 공식 몰(㈜제이비엠파트너스)이 결제부터 배송·CS까지 전부 처리합니다.</p>
+        <div class="flow-item"><strong>4. 금요일 입금</strong>3.3% 원천징수 후 입금</div>
       </div>
     </section>
 
@@ -596,7 +1094,7 @@
         </div>
         <h3>상단 [크리에이터] → ‘크리에이터 신청’ 누르기</h3>
         <p>결제가 확인되면 신청 버튼이 열립니다. 약관 동의 후 제출해 <strong>‘승인’</strong>이 나면 배송 전이라도 그날 매출부터 적립이 시작됩니다.</p>
-        <div class="tip-box">
+        <div class="tip-box tip-warn">
           ⚠️ 세트만 사고 신청 버튼을 안 누르면 적립이 0원입니다. 결제 직후 꼭 신청해 주세요!
         </div>
       </div>
@@ -622,6 +1120,14 @@
         <summary>Q. 시작 등급(베이직) 35만 원 한도가 뭔가요?</summary>
         <div class="ans">첫 등급인 베이직은 누적 지급액 35만 원까지 받을 수 있고, 직접 소개 3명이 모이면 스타터로 올라가며 한도가 열립니다.</div>
       </details>
+      <details>
+        <summary>Q. 캡처에 찍힌 459,418원은 어떻게 나온 건가요?</summary>
+        <div class="ans">제 계정은 2026.12.25 기준 모집 0명·추천 0원이에요. 그런데도 회사 매출에서 매일 나눠 받는 등급 장려금과 기여 장려금이 쌓여 총 수익 459,418원(확정 415,349원 · 확정 대기 44,069원)이 됐어요. 금액은 그날 회사 매출과 등급·인원에 따라 달라지고 보장이 아닙니다. 프로마스터즈 캡처는 타인 상위 등급 사례로 개인별 수익은 다릅니다.</div>
+      </details>
+      <details>
+        <summary>Q. 다단계 아닌가요?</summary>
+        <div class="ans">내가 직접 소개한 분의 구매까지만 실적에 들어가고, 그분이 다시 소개한 분은 집계되지 않아요. 크리에이터 사이에 상하 관계나 소속이 없고, 결제·배송·환불·교육은 회사가 직접 처리합니다.</div>
+      </details>
     </section>
 
     <!-- 1:1 오픈채팅 문의 -->
@@ -630,13 +1136,15 @@
       <h2>가입 전 궁금한 점이 남으셨나요?</h2>
       <p class="sub">일하는 중에는 답장이 조금 늦을 수 있지만, 확인하는 대로 한 분씩 답변드려요.</p>
       <a href="https://open.kakao.com/o/sOiIDfVi" target="_blank" rel="noopener" class="btn btn-ghost" style="width:100%;">
-        💬 오픈채팅으로 1:1 문의하기 →
+        카톡으로 편하게 물어보기 →
       </a>
     </section>
 
     <footer>
       <strong>안내 및 유의사항</strong><br />
+      · 금액은 보장이 아니며 그날 회사 매출과 등급·인원에 따라 매일 달라집니다. 출금 신청 시 3.3% 원천징수 후 지급됩니다.<br />
       · 장려금은 플랫폼 전체 매출과 활동 인원에 따라 매일 달라지며 회사가 수익을 보장하지 않습니다.<br />
+      · 본 페이지의 수익 캡처는 2026.12.25 기준 실제 계정 화면이며, 프로마스터즈 사례는 타인 상위 등급 사례로 개인별 수익은 다릅니다.<br />
       · 본 페이지의 어떤 상품도 투자·금융상품이 아니며, 화장품은 의약품이 아닙니다.<br />
       · 룰루뷰(LULUBEU)는 ㈜라콘의 브랜드이며, 파이업 공식 몰의 판매·결제·배송·환불은 ㈜제이비엠파트너스가 직접 처리합니다.
     </footer>
@@ -645,32 +1153,100 @@
   <!-- Sticky CTA -->
   <div class="sticky">
     <div class="sticky-in">
-      <a href="https://open.kakao.com/o/sOiIDfVi" target="_blank" rel="noopener" class="btn btn-ghost" style="flex:0.9; padding:12px 10px; font-size:13.5px;">
-        오픈채팅 문의
+      <a href="https://open.kakao.com/o/sOiIDfVi" target="_blank" rel="noopener" class="btn btn-ghost" style="flex:1; padding:10px 8px;">
+        카톡 편하게 물어보기
       </a>
-      <a href="https://pie-up.com/signup?ref=R6FNFCY4" target="_blank" rel="noopener" class="btn btn-primary" style="flex:1.5; padding:12px 14px; font-size:14.5px;">
-        무료 회원가입 바로가기 →
+      <a href="https://pie-up.com/signup?ref=R6FNFCY4" target="_blank" rel="noopener" class="btn btn-primary" style="flex:1.15; padding:10px 10px;">
+        추천 링크로 무료 가입 →
       </a>
     </div>
   </div>
 
-  <script>
-    document.querySelectorAll('.tab-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
-        document.querySelectorAll('.tab-box').forEach((p) => p.classList.remove('active'));
-        btn.classList.add('active');
-        document.getElementById(btn.dataset.tab).classList.add('active');
-      });
-    });
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="캡처 크게 보기">
+    <button type="button" class="lb-close" aria-label="닫기">✕</button>
+    <div class="lb-body" id="lbBody">
+      <img id="lbImg" src="" alt="" />
+    </div>
+    <div class="lb-hint">사진을 누르면 더 크게 · 바깥을 누르면 닫혀요</div>
+  </div>
 
-    document.querySelectorAll('input[data-step]').forEach((cb) => {
-      const key = 'pieup_v2_step_' + cb.dataset.step;
-      if (localStorage.getItem(key) === '1') cb.checked = true;
-      cb.addEventListener('change', () => {
-        localStorage.setItem(key, cb.checked ? '1' : '0');
+  <script>
+    (function () {
+      // 탭 (탭 클릭 시 증거 전환 + 초기 탭 유지)
+      document.querySelectorAll('.tab-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.tab-btn').forEach(function (b) { b.classList.remove('active'); });
+          document.querySelectorAll('.tab-box').forEach(function (p) { p.classList.remove('active'); });
+          btn.classList.add('active');
+          document.getElementById(btn.dataset.tab).classList.add('active');
+        });
       });
-    });
+
+      // 단계 완료 체크 저장
+      document.querySelectorAll('input[data-step]').forEach(function (cb) {
+        var key = 'pieup_v2_step_' + cb.dataset.step;
+        try { if (localStorage.getItem(key) === '1') cb.checked = true; } catch (e) {}
+        cb.addEventListener('change', function () {
+          try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+        });
+      });
+
+      // ③ 등업 카드 3장 탭 전환
+      var proCardBtn = document.getElementById('proCardBtn');
+      var proCardImg = document.getElementById('proCardImg');
+      document.querySelectorAll('.shot-tab').forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          document.querySelectorAll('.shot-tab').forEach(function (t) {
+            t.classList.remove('active');
+            t.setAttribute('aria-selected', 'false');
+          });
+          tab.classList.add('active');
+          tab.setAttribute('aria-selected', 'true');
+          proCardImg.src = tab.dataset.src;
+          proCardImg.alt = tab.dataset.alt;
+          proCardBtn.dataset.lightbox = tab.dataset.src;
+          proCardBtn.dataset.alt = tab.dataset.alt;
+        });
+      });
+
+      // 라이트박스
+      var lb = document.getElementById('lightbox');
+      var lbBody = document.getElementById('lbBody');
+      var lbImg = document.getElementById('lbImg');
+      var lbClose = lb.querySelector('.lb-close');
+
+      function openLightbox(src, alt) {
+        lbImg.src = src;
+        lbImg.alt = alt || '';
+        lbBody.classList.remove('zoomed');
+        lb.classList.add('open');
+        document.documentElement.style.overflow = 'hidden';
+      }
+      function closeLightbox() {
+        lb.classList.remove('open');
+        lbBody.classList.remove('zoomed');
+        lbImg.removeAttribute('src');
+        document.documentElement.style.overflow = '';
+      }
+
+      document.querySelectorAll('[data-lightbox]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          openLightbox(btn.dataset.lightbox, btn.dataset.alt || (btn.querySelector('img') || {}).alt);
+        });
+      });
+      lbImg.addEventListener('click', function (e) {
+        e.stopPropagation();
+        lbBody.classList.toggle('zoomed');
+      });
+      lbBody.addEventListener('click', function (e) {
+        if (e.target === lbBody) closeLightbox();
+      });
+      lbClose.addEventListener('click', closeLightbox);
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && lb.classList.contains('open')) closeLightbox();
+      });
+    })();
   </script>
 </body>
 </html>
