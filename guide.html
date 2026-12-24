@@ -220,6 +220,7 @@
       pointer-events: none;
     }
     .zoom-chip::before { content: "⤢ "; }
+    .zoom-chip.chip-tr { top: 10px; right: 10px; bottom: auto; }
 
     .hero-proof {
       margin: 0 0 16px;
@@ -301,16 +302,18 @@
       margin-bottom: 10px;
     }
     .shot-tab {
-      flex: 1 1 auto;
+      flex: 1 1 0;
+      min-width: 0;
       min-height: 44px;
       background: var(--surface);
       border: 1px solid var(--line);
       color: var(--ink-muted);
-      padding: 8px 9px;
+      padding: 8px 4px;
       border-radius: 999px;
-      font-size: 12.5px;
+      font-size: 11.5px;
       font-weight: 700;
-      letter-spacing: -0.01em;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
       cursor: pointer;
       transition: background 0.12s ease, color 0.12s ease;
     }
@@ -799,7 +802,7 @@
           aria-label="내 적립 현황 캡처 크게 보기">
           <img src="assets/proof-my-earnings.jpg" width="936" height="1338"
             alt="내 적립 현황 화면. 총 수익 459,418원(추천 0원 + 등급 장려금 419,418원), 확정 대기 수익 44,069원, 확정된 수익 415,349원, 출금·전환 가능액 189,349원, 오늘 적용 등급 베이직 장려금 · 인정 실적 0.6세트 · 소개 0세트" />
-          <span class="zoom-chip">크게 보기</span>
+          <span class="zoom-chip chip-tr">크게 보기</span>
         </button>
         <figcaption class="hero-proof-cap">
           <strong>추천 0원 · 등급·기여 장려금만으로 459,418원</strong>
@@ -828,7 +831,7 @@
             aria-label="내 계정 실계좌 캡처 크게 보기">
             <img src="assets/proof-my-earnings.jpg" width="936" height="1338" loading="lazy"
               alt="내 적립 현황 — 총 수익 459,418원, 확정된 수익 415,349원, 확정 대기 수익 44,069원, 출금·전환 가능액 189,349원, 베이직 장려금 · 인정 실적 0.6세트" />
-            <span class="zoom-chip">크게 보기</span>
+            <span class="zoom-chip chip-tr">크게 보기</span>
           </button>
           <figcaption>
             <span class="shot-no">01</span><strong>내 계정 실계좌 — 모집 0명, 추천 0원</strong><br />
